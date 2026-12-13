@@ -436,7 +436,7 @@ footer a:hover{color:var(--navy)}
         <p>An end-to-end ML pipeline that ranks which content to refresh, taken from problem framing to a deployed research write-up. I found and fixed a labelling flaw mid-project, and reported that both models fell below the base rate on the May holdout.</p>
         <div class="metrics">
           <div class="metric"><b>0.76</b><span>Precision@50, Random Forest</span></div>
-          <div class="metric"><b>Flipped</b><span>Random Forest overtook an earlier Logistic Regression lead</span></div>
+          <div class="metric"><b>0.68</b><span>Logistic Regression Precision@50 led Random Forest (0.62, corrected down from an inflated 0.76) after a self-audit fixed a label artifact</span></div>
           <div class="metric"><b>Below</b><span>both models under the base rate on the May holdout</span></div>
         </div>
         <p class="claim"><strong>Not claimed:</strong> production-ready ranking, or stability over time. The May result points to data drift.</p>
@@ -560,7 +560,7 @@ footer a:hover{color:var(--navy)}
       <div class="mistakes">
         <div class="mistake reveal"><h4>An impossible metric</h4><p>My first chest X-ray model scored AUC 1.0 on synthetic data. I noticed the result was internally inconsistent and retrained on real data.</p></div>
         <div class="mistake reveal"><h4>A label flaw</h4><p>I found a labelling error in my FlyRank pipeline mid-project, corrected it, and re-ran the evaluation.</p></div>
-        <div class="mistake reveal"><h4>A ranking that flipped</h4><p>Logistic Regression led early. Random Forest won under proper evaluation, and I reported the reversal.</p></div>
+        <div class="mistake reveal"><h4>An inflated ranking, corrected</h4><p>Random Forest Precision@50 was corrected down from an inflated 0.76 to 0.62 after a self-audit fixed a label artifact; Logistic Regression (0.68) led. I reported the correction.</p></div>
       </div>
     </div>
   </div>
