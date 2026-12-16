@@ -704,4 +704,79 @@ footer a:hover{color:var(--navy)}
 ');i=(i+1)%lines.length;setTimeout(loop,rm?4000:1600)}loop()}var shik=cases.find(function(c){return c.textContent.includes('Shikayat')});if(shik){var w=document.createElement('div');w.className='wave';w.innerHTML='<i></i>'.repeat(18);shik.appendChild(w)}if(!rm&&matchMedia('(hover:hover)').matches){var d=document.createElement('div');d.id='cursorDot';var r=document.createElement('div');r.id='cursorRing';document.body.append(d,r);var x=0,y=0,rx=0,ry=0;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;d.style.transform='translate('+(x-3)+'px,'+(y-3)+'px)'});(function anim(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;r.style.transform='translate('+(rx-14)+'px,'+(ry-14)+'px)';requestAnimationFrame(anim)})()}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.style.transition='opacity .4s ease,transform .4s ease';en.target.style.opacity=1;en.target.style.transform='none';io.unobserve(en.target)}})},{threshold:.12});document.querySelectorAll('.case,.proof-item').forEach(function(el){if(!rm){el.style.opacity=0;el.style.transform='translateY(16px)'}io.observe(el)});})();</script><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.proof-item,.case,.more-card').forEach(function(el,i){el.style.transitionDelay=((i%4)*90)+'ms'});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);var m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;var end=+m[1],suf=m[2],t0=performance.now();function step(t){var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*p)+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.4});document.querySelectorAll('.proof-item b').forEach(function(el){io.observe(el)});})();</script><script>(function(){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var term=document.getElementById('stock-terminal');if(term&&!rm){var lines=['$ stockroom check','⚠ low stock detected','→ reorder suggested','✓ PO approved'];var li=0,ci=0,out='';(function type(){if(li>=lines.length){setTimeout(function(){li=0;ci=0;out='';type();},2500);return;}var line=lines[li];if(ci<=line.length){term.textContent=out+line.slice(0,ci);ci++;setTimeout(type,45);}else{out+=line+'
 ';li++;ci=0;setTimeout(type,650);}})();}if(rm)return;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var el=en.target,m=el.textContent.match(/([0-9][0-9,]*\.?[0-9]*)/);if(!m)return;var target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,pre=el.textContent.slice(0,m.index),suf=el.textContent.slice(m.index+m[1].length),t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1200,1),v=target*p;el.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.4});document.querySelectorAll('.metric b,.proof-item b').forEach(function(el){io.observe(el);});})();</script><script>(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tries=0;var iv=setInterval(function(){var term=document.getElementById('stock-terminal');tries++;if(!term){if(tries>20)clearInterval(iv);return;}clearInterval(iv);var lines=['$ stockroom check','⚠ low stock detected','→ reorder suggested','✓ PO approved'];var li=0,ci=0,out='';(function type(){if(li>=lines.length){setTimeout(function(){li=0;ci=0;out='';type();},2500);return;}var line=lines[li];if(ci<=line.length){term.textContent=out+line.slice(0,ci);ci++;setTimeout(type,45);}else{out+=line+'
 ';li++;ci=0;setTimeout(type,650);}})();},300);})();</script><script>(function(){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){var els=document.querySelectorAll('.case,.card,.about-strip>div,.pub-grid>div,.skills-3col>div,.section h2,.paper,.tl,.contact');var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.style.transitionDelay=((en.target.dataset.i||0)%4*80)+'ms';en.target.classList.add('reveal-in');io.unobserve(en.target);}});},{threshold:.12});els.forEach(function(el,i){el.dataset.i=i;el.classList.add('reveal-init');io.observe(el);});if(window.matchMedia('(pointer:fine)').matches){var dot=document.createElement('div');dot.className='cursor-dot';var ring=document.createElement('div');ring.className='cursor-ring';document.body.appendChild(dot);document.body.appendChild(ring);var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});(function loop(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();document.querySelectorAll('a,button,.card,.case').forEach(function(el){el.addEventListener('mouseenter',function(){ring.classList.add('grow');});el.addEventListener('mouseleave',function(){ring.classList.remove('grow');});});}}})();</script><script>(function(){function dedupe(){var seen={};document.querySelectorAll('.card h4').forEach(function(h){var t=h.textContent.trim();if(seen[t]){var c=h.closest('.card');if(c)c.remove();}else{seen[t]=1;}});document.querySelectorAll('.card').forEach(function(c){if(c.textContent.indexOf('Pakistan AQI Predictor')>-1&&!c.querySelector('a[href*="pakistan-aqi-predictor"]')){var d=document.createElement('div');d.className='links';d.innerHTML='<a class="btn btn-ghost btn-sm" href="https://github.com/maryamsohail32/pakistan-aqi-predictor" target="_blank" rel="noopener">Code</a>';c.appendChild(d);}});}document.addEventListener('DOMContentLoaded',function(){dedupe();setTimeout(dedupe,800);});dedupe();document.querySelectorAll('.card').forEach(function(c){var h=c.querySelector('h4');if(h&&h.textContent.trim()==='Pakistan Socioeconomic Dashboard'){var p=c.querySelector('p');if(p&&p.textContent.indexOf('Deep learning')>-1)p.textContent='Interactive dashboard of Pakistan socioeconomic indicators for 2019 to 2024, with year-range and multi-city filters.';}});})();</script></body>
+
+<style>
+/* Brown beige preview palette: bg #F6F1E7, card #FFFFFF, border #E2D8C3, text #1B2A41, accent #B5651D, teal #2F7F79 */
+:root{--bg:#F6F1E7;--card:#FFFFFF;--border:#E2D8C3;--text:#1B2A41;--paper:#F6F1E7;--ink:#1B2A41;--line:#E2D8C3;--navy:#1B2A41;--navy-2:#FFFFFF;--navy-3:#F6F1E7;--amber:#B5651D;--amber-ink:#B5651D;--steel:#2F7F79;--teal:#2F7F79;--muted:rgba(27,42,65,.72);--secondary:rgba(27,42,65,.72);--theme-bg:#F6F1E7;--theme-card:#FFFFFF;--theme-ink:#1B2A41;--theme-accent:#B5651D;--theme-muted:rgba(27,42,65,.72)}
+html{color-scheme:light}
+html,body,main,section,footer,.proof,.proof-strip,.band,.hero{background:#F6F1E7!important;background-image:none!important;color:#1B2A41!important}
+header,.site-header,.top{background:#FFFFFF!important;color:#1B2A41!important;border-bottom:1px solid #E2D8C3!important;box-shadow:none!important}
+header a,header nav a,.brand,.nav a{color:#1B2A41!important}
+header a:hover,.nav a:hover{color:#B5651D!important}
+.brand i{background:#B5651D!important;color:#FFFFFF!important}
+h1,h2,h3,h4,.case h3,.more-card h3,.pt-first{color:#1B2A41!important}
+.pt-rest,.hero-rest{color:#B5651D!important;-webkit-text-fill-color:#B5651D!important;background:none!important;text-shadow:none!important}
+.hero h1 em{color:#B5651D!important}
+p,li,small,.lead,.lede,.hero p,.muted,.case p,.more-card p,.mistake p,.proof-item span,.tl p,.tl li{color:rgba(27,42,65,.78)!important}
+article,.case,.more-card,.card,.mistake,.proof-item,.skill-row,.contact-card,.highlight,.about-strip>div,.skills-3col>div,.pub-grid>div,.tl,.tl-item,.paper,.hero-art,.how-card,[class*="ssrn"],[class*="research"]{background:#FFFFFF!important;background-image:none!important;color:#1B2A41!important;border:1px solid #E2D8C3!important;box-shadow:0 16px 36px -28px rgba(27,42,65,.35)!important}
+.case:nth-of-type(2),.case:nth-of-type(3),.case:nth-of-type(4),.case:nth-of-type(5){border-top:1px solid #E2D8C3!important}
+.proof-item{border-top:3px solid #B5651D!important}
+.proof-item:nth-child(2),.proof-item:nth-child(4){border-top-color:#2F7F79!important}
+.proof .proof-item b,.proof .proof-item:nth-child(1) b,.proof .proof-item:nth-child(3) b{color:#B5651D!important}
+.proof .proof-item:nth-child(2) b,.proof .proof-item:nth-child(4) b{color:#2F7F79!important}
+.proof-item::before{background:#B5651D!important}
+.proof-item:nth-child(2)::before,.proof-item:nth-child(4)::before{background:#2F7F79!important}
+.metric{background:#F6F1E7!important;border:1px solid #E2D8C3!important}
+.metric b{color:#2F7F79!important}
+.btn-primary,a.btn-primary,.btn.primary,header nav a:last-child,button[type="submit"],.nav .pill,.nav-cta{background:#B5651D!important;color:#FFFFFF!important;border:2px solid #B5651D!important}
+.btn-primary:hover,a.btn-primary:hover,button[type="submit"]:hover{background:#2F7F79!important;border-color:#2F7F79!important;color:#FFFFFF!important}
+.btn-ghost,a.btn-ghost,.btn-secondary,.links a,.case .links a,.more-card .links a{background:#FFFFFF!important;color:#1B2A41!important;border:2px solid #E2D8C3!important}
+.btn-ghost:hover,.links a:hover{color:#2F7F79!important;border-color:#2F7F79!important}
+.case .links a:first-child,.more-card .links a:first-child{background:#B5651D!important;color:#FFFFFF!important;border-color:#B5651D!important}
+a{color:#B5651D!important}
+a:hover{color:#2F7F79!important}
+footer{border-top:1px solid #E2D8C3!important}
+footer a{color:#B5651D!important}
+.chip,.tag,.stack span,.pills span,.skills .chip,.highlights li,[class*="pill"],[class*="badge"],[class*="status"],[class*="eyebrow"],.eyebrow,.kicker,.open-to{background:#F6F1E7!important;color:#1B2A41!important;border:1px solid #E2D8C3!important}
+.tag-observed{background:#2F7F79!important;color:#FFFFFF!important;border-color:#2F7F79!important}
+.tag-decision{background:#B5651D!important;color:#FFFFFF!important;border-color:#B5651D!important}
+.ticker{background:#FFFFFF!important;border-color:#E2D8C3!important;color:#1B2A41!important}
+.ticker span{color:rgba(27,42,65,.72)!important}
+.best-cta strong{color:#1B2A41!important}
+.best-cta a{color:#B5651D!important}
+.contact,#contact .wrap{background:#FFFFFF!important;color:#1B2A41!important;border:1px solid #E2D8C3!important}
+#contact h2,#contact label{color:#1B2A41!important}
+#contact p{color:rgba(27,42,65,.78)!important}
+.contact-list a{color:#1B2A41!important;border-bottom-color:#E2D8C3!important}
+.contact-list small,.contact-list .k{color:#2F7F79!important}
+form{background:#F6F1E7!important;border:1px solid #E2D8C3!important}
+input,textarea,select{background:#FFFFFF!important;color:#1B2A41!important;border:1px solid #E2D8C3!important}
+input:focus,textarea:focus,select:focus{border-color:#2F7F79!important;outline:2px solid rgba(47,127,121,.25)!important;box-shadow:none!important}
+label{color:#1B2A41!important}
+.form-status.ok{color:#2F7F79!important}
+.form-status.err{color:#B5651D!important}
+.viz,.term,.stock-terminal{background:#FFFFFF!important;color:#1B2A41!important;border:1px solid #E2D8C3!important}
+.barlabel,.viz-note,.stack,.viz-title,.metric span{color:rgba(27,42,65,.65)!important}
+.b-a{background:#2F7F79!important}
+.b-b{background:#B5651D!important}
+.ladder li{color:#1B2A41!important;border-color:#E2D8C3!important;background:#F6F1E7!important}
+.ladder li.on{border-color:#B5651D!important;background:#FFFFFF!important;color:#1B2A41!important}
+.case h3{border-left-color:#B5651D!important}
+.card h4{border-left-color:#2F7F79!important}
+.more-title{color:#2F7F79!important}
+.skills-3col>div{border-top:3px solid #2F7F79!important}
+.about-strip>div{border-top:3px solid #B5651D!important}
+.pub-grid>div{border-top:3px solid #2F7F79!important}
+.tl{border-left:3px solid #2F7F79!important}
+.paper,[class*="ssrn"]{border-left:4px solid #B5651D!important}
+a[href*="ssrn"]{background:#B5651D!important;color:#FFFFFF!important;border-color:#B5651D!important}
+.visual-placeholder{border-color:#E2D8C3!important;color:rgba(27,42,65,.65)!important;background:#F6F1E7!important}
+.wave i{background:#2F7F79!important}
+.wave i:nth-child(2n){background:#B5651D!important}
+.wave i:nth-child(3n){background:#E2D8C3!important}
+.cursor-dot,#cursorDot{background:#B5651D!important}
+.cursor-ring,#cursorRing{border-color:rgba(47,127,121,.7)!important}
+::selection{background:#E2D8C3;color:#1B2A41}
+.skip{background:#B5651D!important;color:#FFFFFF!important}
+</style>
 </html>
