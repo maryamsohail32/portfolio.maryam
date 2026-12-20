@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Maryam Sohail Ahmed**, an AI engineer building production-minded systems across LLMs, computer vision, and analytics.
 
-**Live site:** https://portfolio-maryam-iota.vercel.app
+**Live site:** https://maryamsohailahmed.vercel.app
 
 ## What is in this repository
 
