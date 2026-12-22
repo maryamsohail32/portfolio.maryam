@@ -465,6 +465,89 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
 .mailform .fallback a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1100px){.moregrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.moregrid{grid-template-columns:1fr}.mailform .frow{grid-template-columns:1fr}}
+
+/* ---------- mobile repair: no overflow, tap-first doors ---------- */
+html,body{max-width:100%;overflow-x:clip}
+img{max-width:100%}
+.hero>*,.proof .grid>*,.doorgrid>*,.moregrid>*,.skillgrid>*,.cards3>*,.edu>*{min-width:0}
+@media(max-width:900px){
+  nav{gap:10px}
+  .brand{min-width:0;flex:1 1 auto}
+  .brand>div:last-child{min-width:0}
+  .brand b{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:break-word}
+  .brand small{font-size:8.5px;letter-spacing:.14em;white-space:nowrap}
+  .mark{flex:none;width:42px;height:42px;font-size:13px}
+  nav .links{flex:none}
+  .cvbtn{padding:9px 12px;font-size:13.5px}
+  .hero{padding-left:18px;padding-right:18px}
+  h1.name{font-size:clamp(27px,7vw,34px)}
+  .headline{font-size:clamp(28px,8vw,36px)}
+  .role{max-width:100%;white-space:normal;flex-wrap:wrap}
+  #roleText{min-width:0}
+  .cta .btn{padding:13px 19px;font-size:16px}
+  .scene{height:540px;min-height:480px}
+  .arch{inset:0 2%}
+  .chip{font-size:13.5px;padding:9px 12px;max-width:72%}
+  .chip.c1{left:0}.chip.c2{right:0}.chip.c3{left:0}
+  .proof{margin-left:16px;margin-right:16px;padding:24px 20px}
+  .proof h3{letter-spacing:.2em;line-height:1.7;overflow-wrap:break-word}
+  .proof .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .proof .num{font-size:clamp(25px,7vw,32px);line-height:1.15;overflow-wrap:break-word}
+  .proof p{font-size:14.5px;overflow-wrap:break-word}
+  .doors,section.block{padding-left:18px;padding-right:18px}
+  .seclabel{letter-spacing:.22em;line-height:1.7;overflow-wrap:break-word}
+  .doorgrid,.moregrid,.skillgrid,.cards3,.edu{grid-template-columns:minmax(0,1fr)}
+  .door{width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .door .leaf h4{left:20px;right:20px;font-size:28px;overflow-wrap:break-word}
+  .door .hint{left:16px;right:16px;padding:10px 14px;border:1px solid rgba(45,212,191,.55);
+    border-radius:999px;background:rgba(4,16,31,.72);color:#fff;font-weight:700}
+  .door .cap{padding:18px}
+  .door .cap h4{font-size:22px;overflow-wrap:break-word}
+  .case,.tagline,.mcard p,.mcard .obs,.pcard p,.skill p,.titem p{overflow-wrap:break-word}
+  .doorlinks a{min-height:44px;display:inline-flex;align-items:center}
+  .mcard{padding:20px}
+  .mailform{padding:26px 20px}
+  .mailform .frow{grid-template-columns:minmax(0,1fr)}
+  .mailform input,.mailform textarea{font-size:16px}
+  .contact .bigname{white-space:normal;font-size:clamp(34px,10vw,44px);overflow-wrap:break-word}
+  .signoff{letter-spacing:.18em;line-height:1.8;overflow-wrap:break-word}
+  .timeline{margin-left:2px;padding-left:32px}
+  .titem::before{left:-32px}
+  .bar .lab{gap:12px}
+  .bar .lab span{min-width:0;overflow-wrap:break-word}
+  .baseline span{transform:translateX(-82%)}
+}
+@media(hover:none),(pointer:coarse){
+  .door:hover .leaf{transform:none}
+  .door.open:hover .leaf{transform:rotateY(-104deg)}
+  .door:hover .glow{opacity:0}
+  .door.open:hover .glow{opacity:1}
+  .door:hover,.mcard:hover,.pcard:hover,.archive .item:hover{transform:none}
+}
+@media(max-width:430px){
+  nav{padding:12px}
+  .brand{gap:8px}
+  .mark{width:38px;height:38px;border-radius:12px;font-size:12px}
+  .brand b{font-size:13px}
+  .brand small{display:none}
+  .cvbtn{padding:9px 11px;font-size:13px}
+  .proof{margin-left:12px;margin-right:12px;padding:22px 16px;border-radius:22px}
+  .proof .grid{gap:22px 12px}
+  .proof .num{font-size:clamp(23px,6.7vw,29px)}
+  .proof p{font-size:13.5px;line-height:1.45}
+  .door{height:760px}
+  .door .inside img{height:190px;flex:none}
+  .doors,section.block{padding-left:14px;padding-right:14px}
+  .hero{padding-left:14px;padding-right:14px}
+}
+@media(max-width:360px){
+  .brand b{font-size:12.5px}
+  .cvbtn{padding:8px 10px;font-size:12.5px}
+  .proof .grid{grid-template-columns:minmax(0,1fr)}
+  .proof .num{font-size:30px}
+  .proof p{font-size:15px}
+  .door{height:790px}
+}
 </style>
 </head>
 <body>
@@ -793,9 +876,26 @@ if(!q.has('static'))setInterval(()=>{ri=(ri+1)%roles.length;roleEl.classList.rem
   roleEl.textContent=roles[ri];roleEl.classList.add('flip');},2600);
 /* reveal, doors sequence, count-up */
 const doors=[...document.querySelectorAll('.door')];
-doors.forEach(d=>{const t=()=>d.classList.toggle('open');
-  d.addEventListener('click',t);
-  d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});
+function setDoor(d,open){
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-expanded',String(open));
+  const hint=d.querySelector('.hint');
+  if(hint)hint.textContent=open?'Tap to close':'Tap to open';
+}
+doors.forEach(d=>{
+  d.setAttribute('role','button');
+  d.setAttribute('aria-expanded','false');
+  const hint=d.querySelector('.hint');
+  if(hint)hint.textContent='Tap to open';
+  d.addEventListener('click',e=>{
+    if(e.target.closest('a'))return;
+    setDoor(d,!d.classList.contains('open'));
+  });
+  d.addEventListener('keydown',e=>{
+    if(e.target.closest('a'))return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();setDoor(d,!d.classList.contains('open'));}
+  });
+});
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;e.target.classList.add('in');
   if(e.target.id==='doors'||e.target.classList.contains('doorgrid')){}
@@ -804,7 +904,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const dio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;
-  doors.forEach((d,i)=>setTimeout(()=>d.classList.add('open'),350+i*650));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)doors.forEach((d,i)=>setTimeout(()=>setDoor(d,true),350+i*650));
   dio.disconnect();
 }),{threshold:.25});
 dio.observe(document.querySelector('.doorgrid'));
@@ -819,7 +919,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
   });
 }),{threshold:.4});
 cio.observe(document.getElementById('proof'));
-if(q.has('static')||q.has('doorsonly'))doors.forEach(d=>d.classList.add('open'));
+if(q.has('static')||q.has('doorsonly'))doors.forEach(d=>setDoor(d,true));
 if(q.has('doors')){document.documentElement.style.scrollBehavior='auto';setTimeout(()=>scrollTo(0,document.getElementById('doors').offsetTop-10),60);}
 if(q.has('proof')){document.documentElement.style.scrollBehavior='auto';setTimeout(()=>scrollTo(0,document.getElementById('proof').offsetTop-10),60);}
 document.getElementById('replay').addEventListener('click',()=>location.reload());
@@ -840,7 +940,7 @@ document.querySelectorAll('.magnetic').forEach(el=>{
     el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22}px)`;});
   el.addEventListener('pointerleave',()=>el.style.transform='');});
 doors.forEach(d=>{
-  d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();
+  d.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=d.getBoundingClientRect();
     const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
     d.style.transform=`rotateY(${dx*7}deg) rotateX(${dy*-5}deg)`;
     d.style.boxShadow=`${dx*-34}px ${26+dy*18}px 70px rgba(0,0,0,.55)`;});
@@ -883,7 +983,7 @@ if(only){document.querySelectorAll('section,header,nav,.marquee,.scrollcue').for
   if(el.id!==only)el.style.display='none';});
   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
   document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
-  doors.forEach(d=>d.classList.add('open'));if(timelineEl)timelineEl.style.setProperty('--draw',1);scrollTo(0,0);}
+  doors.forEach(d=>setDoor(d,true));if(timelineEl)timelineEl.style.setProperty('--draw',1);scrollTo(0,0);}
 if(q.has('mistakes')){document.documentElement.style.scrollBehavior='auto';
   setTimeout(()=>scrollTo(0,document.getElementById('mistakes').offsetTop-70),60);}
 if(q.has('contact')){document.documentElement.style.scrollBehavior='auto';
