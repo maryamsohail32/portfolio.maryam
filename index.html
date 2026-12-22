@@ -1004,7 +1004,7 @@ document.getElementById('mailForm').addEventListener('submit',e=>{
     +'&body='+encodeURIComponent(body);
 });
 </script>
-<!-- Ask Saathi chatbot: approved facts only, no external API, no data collection -->
+<!-- Ask Maryam chatbot: approved facts only, no external API, no data collection -->
 <style>
 #saathiBtn{position:fixed;right:18px;bottom:18px;z-index:9998;background:linear-gradient(135deg,#0e7c7b,#144a7a);color:#fff;border:1px solid rgba(45,212,191,.6);border-radius:999px;padding:13px 20px;font:600 15px Georgia,serif;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 #saathiBtn:hover{filter:brightness(1.15)}
@@ -1055,11 +1055,11 @@ body.saathi-open #saathiWelcome{display:none}
 @media(max-width:480px){#saathiSpeaking{bottom:118px}}
 </style>
 <button id="saathiWelcome" type="button" aria-label="Play Maryam intro with speaker"><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span id="saathiWelcomeLabel">Tap to hear Maryam intro</span></button>
-<button id="saathiBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Ask Saathi</button>
-<div id="saathiSpeaking" role="status"><span class="dot"></span><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span>Saathi is speaking</span><button id="saathiSpeakingStop" type="button">Stop</button></div>
-<section id="saathiPanel" role="dialog" aria-label="Ask Saathi, Maryam portfolio assistant">
+<button id="saathiBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Ask Maryam</button>
+<div id="saathiSpeaking" role="status"><span class="dot"></span><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span>Maryam's assistant is speaking</span><button id="saathiSpeakingStop" type="button">Stop</button></div>
+<section id="saathiPanel" role="dialog" aria-label="Ask Maryam, Maryam portfolio assistant">
   <div class="saathi-head"><div class="saathi-coin">MSA</div>
-    <div><h3>Ask <em>Saathi</em></h3><p>Answers from Maryam's approved facts only</p></div>
+    <div><h3>Ask <em>Maryam</em></h3><p>Maryam's portfolio assistant, answers from approved facts only</p></div>
     <button id="saathiMute" type="button" aria-pressed="false" aria-label="Sound on, tap to mute"><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span id="saathiMuteLabel">Sound on</span></button><button id="saathiClose" aria-label="Close chat">&times;</button></div>
   <div id="saathiMsgs" aria-live="polite"></div>
   <div class="saathi-chips" id="saathiChips"></div>
@@ -1068,7 +1068,7 @@ body.saathi-open #saathiWelcome{display:none}
     <button id="saathiStop" type="button">Stop</button>
     <button id="saathiSend" type="submit">Send</button>
   </form>
-  <div class="saathi-note">No data is collected or sent anywhere. If Saathi does not know, it will say so.</div>
+  <div class="saathi-note">No data is collected or sent anywhere. If the assistant does not know, it will say so.</div>
 </section>
 <script>
 (function(){
@@ -1092,7 +1092,7 @@ var REFUSALS=[
  {id:"guarantee",keys:["guarantee","guaranteed result","100% accuracy","perfect model"],a:"Maryam does not guarantee results or perfect accuracy. Her whole approach is the opposite: report the observed number, the baseline, and what is not claimed.",src:LINKS.portfolio,srcLabel:"See the evidence on her portfolio"}
 ];
 var INTENTS=[
- {id:"greeting",keys:[" hello "," hi "," assalam"," salam","السلام"],a:"Assalam o alaikum. I am Saathi, Maryam's portfolio assistant. Ask me about her projects, her numbers, or how to contact her. I answer only from her approved facts.",src:null},
+ {id:"greeting",keys:[" hello "," hi "," assalam"," salam","السلام"],a:"Assalam o alaikum. I am Maryam's portfolio assistant. Ask me about her projects, her numbers, or how to contact her. I answer only from her approved facts.",src:null},
  {id:"who",keys:["who is maryam","about maryam","maryam kon","introduce","background","تعارف","مریم کون"],a:"Maryam Sohail Ahmed is a BS Artificial Intelligence student at Dawood University, Karachi, graduating in October 2028. She builds ML systems that tell the truth about their numbers, with Urdu-first AI tools and honest ML evaluation.",src:LINKS.portfolio,srcLabel:"Portfolio"},
  {id:"best",keys:["best project","top project","strongest","selected work","sab se acha project","بہترین پروجیکٹ"],a:"Her three strongest solo projects are Shikayat Saathi with Saathi Guide, the Stockroom Inventory MCP Server, and Al-Bayan. Each one is shown on this page with its evidence: what was observed and what is not claimed.",src:LINKS.portfolio,srcLabel:"See the three project doors"},
  {id:"shikayat",keys:["shikayat","saathi guide","complaint letter","شکایت","شكايت"],a:"Shikayat Saathi with Saathi Guide is Maryam's solo Urdu complaint assistant. It takes voice or text in Urdu script, Roman Urdu or English and produces a formal complaint letter with summary and evidence list. It passes 60/60 tests and was user-tested with 12 people. It is writing help, not legal advice.",src:LINKS.shikayat,srcLabel:"Live demo",src2:LINKS.shikayatGh,src2Label:"GitHub"},
@@ -1132,7 +1132,7 @@ var btn=document.getElementById("saathiBtn"),panel=document.getElementById("saat
 msgs=document.getElementById("saathiMsgs"),form=document.getElementById("saathiForm"),
 input=document.getElementById("saathiInput"),chips=document.getElementById("saathiChips"),
 stopBtn=document.getElementById("saathiStop"),greeted=false;
-var SUGGESTED=["What are her best projects?","Tell me the 0.76 to 0.62 story","Shikayat Saathi kya hai?","Is she open to internships?","How do I contact her?"];
+var SUGGESTED=["What are her best projects?","Tell me the 0.76 to 0.62 story","What is Shikayat Saathi?","Maryam ka best project konsa hai?","Is she open to internships?","How do I contact her?"];
 var SAATHI_SPK_SVG='<svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg>';
 var INTRO="Assalam o alaikum, I am Maryam's portfolio assistant. Maryam Sohail Ahmed builds ML systems that tell the truth about their numbers. Ask me about her projects, her evidence, or how to contact her.";
 var DOOR_SCRIPTS=[
