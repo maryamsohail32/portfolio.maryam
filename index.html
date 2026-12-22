@@ -429,6 +429,39 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
   .door{height:770px}
   .door .inside img{height:200px;flex:none}
 }
+
+/* more projects cards + mailto form */
+.moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.mcard{display:flex;flex-direction:column;padding:26px;border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(150deg,rgba(13,44,85,.78),rgba(6,22,44,.94));transition:.3s}
+.mcard:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.65)}
+.mcard .kind{color:var(--lav);letter-spacing:.24em;text-transform:uppercase;font-size:12px}
+.mcard h4{font-size:24px;line-height:1.3;margin:10px 0 8px}
+.mcard p{color:var(--muted);line-height:1.6;font-size:16px}
+.mcard .obs{margin-top:14px;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(4,16,31,.55);color:var(--muted);line-height:1.5}
+.mcard .obs b{color:var(--teal);letter-spacing:.12em;font-size:11.5px}
+.mcard .doorlinks{margin-top:auto;padding-top:16px}
+.mailform{max-width:720px;margin:48px auto 0;text-align:left;padding:34px clamp(20px,4vw,42px);
+  border:1px solid var(--line);border-radius:28px;
+  background:linear-gradient(150deg,rgba(13,44,85,.82),rgba(6,22,44,.95))}
+.mailform h3{font-size:28px;margin-bottom:8px}
+.mailform h3 em{color:var(--lav)}
+.mailform .fnote{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 24px;max-width:none}
+.mailform .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mailform label{display:block;color:var(--muted);font-size:15px;margin-bottom:16px}
+.mailform input,.mailform textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(4,16,31,.65);color:#fff;
+  font-family:var(--serif);font-size:16.5px;outline:none;transition:border-color .25s}
+.mailform textarea{min-height:140px;resize:vertical;line-height:1.55}
+.mailform input:focus,.mailform textarea:focus{border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+.mailform button{cursor:pointer;font-family:var(--serif);color:#fff}
+.contact .signoff{margin-top:44px}
+.mailform .fallback{margin-top:18px;font-size:15.5px;color:var(--muted);max-width:none}
+.mailform .fallback a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){.moregrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.moregrid{grid-template-columns:1fr}.mailform .frow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -558,12 +591,43 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
     </article>
   </div>
 
-  <p class="seclabel reveal" style="margin-top:64px"><b>Archive</b>&nbsp; Also built</p>
-  <div class="archive">
-    <div class="item reveal"><h4>HireBrief</h4><p>Rule-based hiring brief checker with a Brief Health Score. Rule-based, not an LLM.</p></div>
-    <div class="item reveal"><h4>KarachiWatts</h4><p>Load-shedding prediction demo built on synthetic data, labelled synthetic wherever shown.</p></div>
-    <div class="item reveal"><h4>Drift Watch</h4><p>Solo IBM TechXchange Dev Day hackathon build on model drift signals.</p></div>
-    <div class="item reveal"><h4>SkyGuard PK</h4><p>Random Forest flood and heatwave prediction on NASA POWER data, IBM AI Builders Challenge.</p></div>
+  <p class="seclabel reveal" style="margin-top:64px"><b>Archive</b>&nbsp; More projects, also built</p>
+  <h2 class="reveal" style="font-size:clamp(30px,3.4vw,46px)">More work, <em>same evidence rule.</em></h2>
+  <p class="sub reveal">Simple cards for the rest of the work: what each one does, whether it was
+    solo, team or synthetic, and a live demo or code link wherever one is verified.</p>
+  <div class="moregrid">
+    <article class="mcard reveal"><p class="kind">Solo, rule-based</p><h4>HireBrief</h4>
+      <p>Turns a one-sentence hiring brief into a structured hiring plan with a Brief Health Score. Rule-based, not an LLM.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; live free on Agensi, 27 tests in the public repo</p>
+      <div class="doorlinks"><a href="https://www.agensi.io/creators/maryam-sohail-ahmed">Agensi, live free</a>
+      <a href="https://github.com/maryamsohail32/HireBrief">GitHub</a></div></article>
+    <article class="mcard reveal"><p class="kind">Team, Binary Knights</p><h4>ATLAS</h4>
+      <p>NASA Space Apps build for Challenge #09 in Karachi, finished Runners Up with team Binary Knights.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; team credit, my part was data pipeline, EDA, tests and repo</p>
+      <div class="doorlinks"><a href="https://atlas-ml-cca.netlify.app">Live demo</a>
+      <a href="https://github.com/abdulhayykhan/ATLAS">GitHub</a></div></article>
+    <article class="mcard reveal"><p class="kind">Solo, assisted tool</p><h4>Assisted Outreach Assistant</h4>
+      <p>Drafts outreach from profile text the user pastes in. The user reviews and sends every message herself.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; public repo, no scraping, no auto-send, no password ever entered</p>
+      <div class="doorlinks"><a href="https://github.com/maryamsohail32/assisted-outreach-assistant">GitHub</a></div></article>
+    <article class="mcard reveal"><p class="kind">Team, unpublished</p><h4>Pakistan AQI Predictor</h4>
+      <p>Four-author ANN lab project predicting air quality across five Pakistani cities from hourly records.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; MAE 30.3 and R2 0.79, team work, paper unpublished</p>
+      <div class="doorlinks"><a href="https://github.com/maryamsohail32/pakistan-aqi-predictor">GitHub</a></div></article>
+    <article class="mcard reveal"><p class="kind">Solo, synthetic data</p><h4>KarachiWatts</h4>
+      <p>Load-shedding prediction demo for Karachi, built on synthetic data and labelled synthetic wherever shown.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; synthetic demo only, not real grid data or accuracy</p>
+      <div class="doorlinks"><a href="https://karachiwatts-msa.streamlit.app">Live demo</a>
+      <a href="https://github.com/maryamsohail32/KarachiWatts">GitHub</a></div></article>
+    <article class="mcard reveal"><p class="kind">Solo, hackathon</p><h4>Drift Watch</h4>
+      <p>Solo IBM TechXchange Dev Day hackathon build watching model drift signals before they hurt quietly.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; completed hackathon build with a recorded demo</p>
+      <div class="doorlinks"><a href="https://youtu.be/aeO-19O8ZTo">Demo video</a>
+      <a href="https://github.com/maryamsohail32/drift-watch">GitHub</a></div></article>
+    <article class="mcard reveal"><p class="kind">Solo, challenge</p><h4>SkyGuard PK</h4>
+      <p>Random Forest flood and heatwave prediction for Pakistan on NASA POWER data, IBM AI Builders Challenge.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; public repo with model and data pipeline</p>
+      <div class="doorlinks"><a href="https://github.com/maryamsohail32/skyguard-pk">GitHub</a></div></article>
   </div>
 </section>
 
@@ -671,6 +735,24 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
     <a class="btn primary magnetic" href="https://www.linkedin.com/in/maryam-sohail-ahmed-685524341">Let&rsquo;s talk on LinkedIn</a>
     <a class="btn magnetic" href="https://github.com/maryamsohail32">GitHub</a>
   </div>
+    <form class="mailform reveal" id="mailForm" novalidate>
+    <h3>Send me an <em>email</em></h3>
+    <p class="fnote">Fill this in and press send. It opens your own email app with the message
+      ready, so nothing is sent until you press send there too.</p>
+    <div class="frow">
+      <label for="mfName">Your name
+        <input id="mfName" name="name" type="text" autocomplete="name" required placeholder="Your name"></label>
+      <label for="mfEmail">Your email
+        <input id="mfEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+    </div>
+    <label for="mfSubject">Subject
+      <input id="mfSubject" name="subject" type="text" required placeholder="ML internship, research collaboration, project question"></label>
+    <label for="mfMessage">Message
+      <textarea id="mfMessage" name="message" required placeholder="Assalam o alaikum Maryam, I saw your portfolio and..."></textarea></label>
+    <button class="btn cv" type="submit">Open in my email app</button>
+    <p class="fallback">Prefer to write directly? Email me at
+      <a href="mailto:maryam78sohail@gmail.com">maryam78sohail@gmail.com</a>.</p>
+  </form>
   <p class="signoff reveal"><b>MSA</b>&nbsp; Karachi, Pakistan, evidence first</p>
 </section>
 
@@ -803,6 +885,21 @@ if(q.has('mistakes')){document.documentElement.style.scrollBehavior='auto';
   setTimeout(()=>scrollTo(0,document.getElementById('mistakes').offsetTop-70),60);}
 if(q.has('contact')){document.documentElement.style.scrollBehavior='auto';
   setTimeout(()=>scrollTo(0,document.getElementById('contact').offsetTop-70),60);}
+
+/* mailto contact form */
+const CONTACT_EMAIL='maryam78sohail@gmail.com';
+document.getElementById('mailForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(!f.reportValidity())return;
+  const name=document.getElementById('mfName').value.trim();
+  const email=document.getElementById('mfEmail').value.trim();
+  const subject=document.getElementById('mfSubject').value.trim();
+  const message=document.getElementById('mfMessage').value.trim();
+  const body=message+'\n\n'+name+'\n'+email;
+  location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(subject)
+    +'&body='+encodeURIComponent(body);
+});
 </script>
 </body>
 </html>
