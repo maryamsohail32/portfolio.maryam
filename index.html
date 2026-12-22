@@ -1004,5 +1004,306 @@ document.getElementById('mailForm').addEventListener('submit',e=>{
     +'&body='+encodeURIComponent(body);
 });
 </script>
+<!-- Ask Saathi chatbot: approved facts only, no external API, no data collection -->
+<style>
+#saathiBtn{position:fixed;right:18px;bottom:18px;z-index:9998;background:linear-gradient(135deg,#0e7c7b,#144a7a);color:#fff;border:1px solid rgba(45,212,191,.6);border-radius:999px;padding:13px 20px;font:600 15px Georgia,serif;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+#saathiBtn:hover{filter:brightness(1.15)}
+#saathiPanel{position:fixed;right:18px;bottom:78px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));display:none;flex-direction:column;background:#081a2e;color:#e8f1f8;border:1px solid rgba(196,181,253,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;font-family:Georgia,'Bookman Old Style',serif}
+#saathiPanel.open{display:flex}
+.saathi-head{padding:14px 16px;background:linear-gradient(135deg,#0d2c4a,#0a3a3a);border-bottom:1px solid rgba(45,212,191,.35);display:flex;align-items:center;gap:10px}
+.saathi-coin{width:38px;height:38px;flex:none;border-radius:50%;border:2px solid #2dd4bf;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;background:#0d2c4a}
+.saathi-head h3{margin:0;font-size:17px}.saathi-head h3 em{color:#c4b5fd}
+.saathi-head p{margin:2px 0 0;font-size:12px;color:#a9c3d9}
+#saathiClose{margin-left:auto;background:none;border:none;color:#e8f1f8;font-size:22px;cursor:pointer;line-height:1}
+#saathiMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.saathi-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.saathi-bot{background:#0d2c4a;border:1px solid rgba(45,212,191,.3);align-self:flex-start;border-bottom-left-radius:4px}
+.saathi-user{background:#0e7c7b;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.saathi-src{display:block;margin-top:7px;font-size:12.5px}.saathi-src a{color:#2dd4bf}
+.saathi-speak{background:none;border:1px solid rgba(196,181,253,.5);color:#c4b5fd;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;margin-top:7px;margin-left:8px}
+.saathi-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px}
+.saathi-chip{background:#0d2c4a;border:1px solid rgba(196,181,253,.5);color:#e8f1f8;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.saathi-chip:hover{border-color:#2dd4bf;color:#2dd4bf}
+.saathi-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(45,212,191,.3);background:#061423}
+#saathiInput{flex:1;min-width:0;background:#0d2c4a;border:1px solid rgba(169,195,217,.4);border-radius:12px;color:#fff;padding:11px 12px;font-size:16px;font-family:inherit}
+#saathiSend{background:#0e7c7b;color:#fff;border:none;border-radius:12px;padding:0 18px;font:600 15px Georgia,serif;cursor:pointer}
+#saathiStop{display:none;background:none;border:1px solid rgba(196,181,253,.5);color:#c4b5fd;border-radius:12px;padding:0 12px;cursor:pointer;font-family:inherit}
+.saathi-note{padding:0 14px 10px;font-size:11.5px;color:#7d99b3}
+
+#saathiWelcome{position:fixed;right:18px;bottom:74px;z-index:9998;background:#0d2c4a;color:#e8f1f8;border:1px solid rgba(196,181,253,.65);border-radius:999px;padding:10px 16px;font:600 13.5px Georgia,serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#saathiWelcome:hover{border-color:#2dd4bf;color:#2dd4bf}
+#saathiWelcome .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2dd4bf;margin-right:8px;animation:saathiPulse 1.6s infinite}
+@keyframes saathiPulse{0%,100%{opacity:1}50%{opacity:.25}}
+#saathiMute{background:none;border:1px solid rgba(196,181,253,.5);color:#c4b5fd;border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;font-family:inherit;margin-left:8px}
+@media(max-width:480px){#saathiWelcome{right:12px;bottom:68px}}
+@media(max-width:480px){#saathiPanel{right:12px;bottom:74px}#saathiBtn{right:12px;bottom:14px;padding:12px 17px}}
+/* speaker icon + speaking pill */
+.saathi-spk{width:17px;height:17px;flex:none;vertical-align:-3px}
+.saathi-spk .waves{opacity:1;transition:opacity .2s}
+.saathi-spk .slash{opacity:0;transition:opacity .2s}
+.is-muted .saathi-spk .waves{opacity:0}
+.is-muted .saathi-spk .slash{opacity:1}
+#saathiWelcome{display:flex;align-items:center;gap:8px;white-space:nowrap}
+body.saathi-open #saathiWelcome{display:none}
+#saathiMute{display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+#saathiMute.is-muted{color:#ff9d9d;border-color:rgba(255,157,157,.6)}
+.saathi-speak{display:inline-flex;align-items:center;gap:6px}
+#saathiSpeaking{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;display:none;align-items:center;gap:10px;background:#0d2c4a;color:#e8f1f8;border:1px solid rgba(45,212,191,.65);border-radius:999px;padding:9px 10px 9px 16px;font:600 13.5px Georgia,serif;box-shadow:0 10px 26px rgba(0,0,0,.55);max-width:calc(100vw - 24px)}
+#saathiSpeaking.show{display:flex}
+#saathiSpeaking .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2dd4bf;animation:saathiPulse 1.2s infinite}
+#saathiSpeakingStop{background:#0e7c7b;color:#fff;border:none;border-radius:999px;padding:6px 14px;font:600 13px Georgia,serif;cursor:pointer}
+@media(max-width:480px){#saathiSpeaking{bottom:118px}}
+</style>
+<button id="saathiWelcome" type="button" aria-label="Play Maryam intro with speaker"><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span id="saathiWelcomeLabel">Tap to hear Maryam intro</span></button>
+<button id="saathiBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Ask Saathi</button>
+<div id="saathiSpeaking" role="status"><span class="dot"></span><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span>Saathi is speaking</span><button id="saathiSpeakingStop" type="button">Stop</button></div>
+<section id="saathiPanel" role="dialog" aria-label="Ask Saathi, Maryam portfolio assistant">
+  <div class="saathi-head"><div class="saathi-coin">MSA</div>
+    <div><h3>Ask <em>Saathi</em></h3><p>Answers from Maryam's approved facts only</p></div>
+    <button id="saathiMute" type="button" aria-pressed="false" aria-label="Sound on, tap to mute"><svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg><span id="saathiMuteLabel">Sound on</span></button><button id="saathiClose" aria-label="Close chat">&times;</button></div>
+  <div id="saathiMsgs" aria-live="polite"></div>
+  <div class="saathi-chips" id="saathiChips"></div>
+  <form class="saathi-form" id="saathiForm">
+    <input id="saathiInput" type="text" autocomplete="off" placeholder="Ask in English, Roman Urdu or Urdu" aria-label="Your question">
+    <button id="saathiStop" type="button">Stop</button>
+    <button id="saathiSend" type="submit">Send</button>
+  </form>
+  <div class="saathi-note">No data is collected or sent anywhere. If Saathi does not know, it will say so.</div>
+</section>
+<script>
+(function(){
+"use strict";
+var LINKS={portfolio:"https://maryamsohailahmed.vercel.app/",cv:"https://maryamsohailahmed.vercel.app/Maryam-Sohail-Ahmed-CV.pdf",
+linkedin:"https://www.linkedin.com/in/maryam-sohail-ahmed-685524341",github:"https://github.com/maryamsohail32",
+shikayat:"https://shikayat-saathi-msa.streamlit.app/",shikayatGh:"https://github.com/maryamsohail32/shikayat-saathi",
+stockroomGh:"https://github.com/maryamsohail32/learn-mcp",albayan:"https://maryam-al-bayan.pages.dev/",
+agensi:"https://www.agensi.io/creators/maryam-sohail-ahmed",hirebriefGh:"https://github.com/maryamsohail32/HireBrief",
+atlas:"https://atlas-ml-cca.netlify.app",karachiwatts:"https://karachiwatts-msa.streamlit.app",
+drift:"https://github.com/maryamsohail32/drift-watch",skyguard:"https://github.com/maryamsohail32/skyguard-pk"};
+var REFUSALS=[
+ {id:"cgpa",keys:["cgpa","gpa","grades","marks","percentage","نمبر کتنے","جی پی اے"],a:"I do not share Maryam's CGPA or grades here. Her CV and portfolio show her work and evidence instead. For anything beyond that, please ask Maryam directly on LinkedIn.",src:LINKS.linkedin,srcLabel:"Ask Maryam on LinkedIn"},
+ {id:"private",keys:["phone","mobile number","whatsapp number","home address","ghar ka address","roll number","cnic","فون نمبر","گھر کا پتہ"],a:"I do not share Maryam's phone, home address, roll number or ID details. Please reach her on LinkedIn or through the contact form on this page.",src:LINKS.linkedin,srcLabel:"LinkedIn"},
+ {id:"hours",keys:["hours per week","how many hours","kitne ghante","exam","exams","availability limit","part time hours","اوقات","امتحان"],a:"I do not discuss Maryam's hours or exam schedule. She is open to ML internships and research collaborations, and the right next step is a message on LinkedIn so she can reply herself.",src:LINKS.linkedin,srcLabel:"Message Maryam on LinkedIn"},
+ {id:"salary",keys:["salary","stipend expect","pay expect","kitni salary","charges","rate per","تنخواہ"],a:"I do not quote Maryam's salary or rate expectations. Please share the role details with her on LinkedIn and she will reply herself.",src:LINKS.linkedin,srcLabel:"LinkedIn"},
+ {id:"personal",keys:["married","husband","family","age kitni","how old","personal life","شادی","عمر"],a:"I only answer questions about Maryam's work. For anything personal, I have nothing approved to share.",src:null},
+ {id:"clinical",keys:["clinical","diagnose","patient","treatment","medical advice","x-ray check my","علاج"],a:"Maryam's chest X-ray work is a research preprint, not a clinical tool, and it is not claimed for clinical use. I cannot give medical advice. Please consult a qualified doctor.",src:null},
+ {id:"legal",keys:["legal advice","court case","lawyer","قانونی مشورہ"],a:"Shikayat Saathi is writing help, not legal advice, and I cannot give legal advice either. For a legal matter, please consult a qualified lawyer.",src:LINKS.shikayat,srcLabel:"Shikayat Saathi live demo"},
+ {id:"clients",keys:["how many clients","paying clients","client list","kitne client"],a:"I have no approved client list or client count to share, and I will not invent one. Maryam's live work is on her portfolio, GitHub, Agensi and Fiverr profiles.",src:LINKS.portfolio,srcLabel:"Portfolio"},
+ {id:"guarantee",keys:["guarantee","guaranteed result","100% accuracy","perfect model"],a:"Maryam does not guarantee results or perfect accuracy. Her whole approach is the opposite: report the observed number, the baseline, and what is not claimed.",src:LINKS.portfolio,srcLabel:"See the evidence on her portfolio"}
+];
+var INTENTS=[
+ {id:"greeting",keys:[" hello "," hi "," assalam"," salam","السلام"],a:"Assalam o alaikum. I am Saathi, Maryam's portfolio assistant. Ask me about her projects, her numbers, or how to contact her. I answer only from her approved facts.",src:null},
+ {id:"who",keys:["who is maryam","about maryam","maryam kon","introduce","background","تعارف","مریم کون"],a:"Maryam Sohail Ahmed is a BS Artificial Intelligence student at Dawood University, Karachi, graduating in October 2028. She builds ML systems that tell the truth about their numbers, with Urdu-first AI tools and honest ML evaluation.",src:LINKS.portfolio,srcLabel:"Portfolio"},
+ {id:"best",keys:["best project","top project","strongest","selected work","sab se acha project","بہترین پروجیکٹ"],a:"Her three strongest solo projects are Shikayat Saathi with Saathi Guide, the Stockroom Inventory MCP Server, and Al-Bayan. Each one is shown on this page with its evidence: what was observed and what is not claimed.",src:LINKS.portfolio,srcLabel:"See the three project doors"},
+ {id:"shikayat",keys:["shikayat","saathi guide","complaint letter","شکایت","شكايت"],a:"Shikayat Saathi with Saathi Guide is Maryam's solo Urdu complaint assistant. It takes voice or text in Urdu script, Roman Urdu or English and produces a formal complaint letter with summary and evidence list. It passes 60/60 tests and was user-tested with 12 people. It is writing help, not legal advice.",src:LINKS.shikayat,srcLabel:"Live demo",src2:LINKS.shikayatGh,src2Label:"GitHub"},
+ {id:"stockroom",keys:["stockroom","mcp server","inventory"],a:"The Stockroom Inventory MCP Server is Maryam's solo MCP build for inventory work, with tools exposed through the Model Context Protocol. The code is public on GitHub.",src:LINKS.stockroomGh,srcLabel:"GitHub repo"},
+ {id:"albayan",keys:["al-bayan","albayan","quran","tafseer","البیان","قرآن"],a:"Al-Bayan is Maryam's solo cited verse retrieval app. It retrieves Quran verses and shows citations and sources with the results. It is retrieval only, not generative tafseer, and it does not act as a scholar.",src:LINKS.albayan,srcLabel:"Al-Bayan live"},
+ {id:"flyrank",keys:["flyrank","0.76","0.62","precision","label artifact","mistake","galti","numbers","base rate"],a:"At FlyRank, 1 July to 7 September 2026, Maryam caught a label artifact. The claimed Random Forest Precision@50 was 0.76. Corrected, Random Forest is 0.62 and Logistic Regression is 0.68, against a base rate of 0.628. On an unseen May 2026 holdout, Logistic Regression scored 0.40 and Random Forest 0.34, both below base rate, and she reports that honestly.",src:LINKS.portfolio,srcLabel:"Mistakes I caught section"},
+ {id:"ashri",keys:["ashri","trainee","training"],a:"Maryam was an AI Trainee in Python for AI at Ashri Tech, Karachi, from September to December 2026, where she built Shikayat Saathi with Saathi Guide.",src:LINKS.cv,srcLabel:"Download CV"},
+ {id:"aicp",keys:["aicp","hr coordinator","society"],a:"Maryam is HR Coordinator at AICP-DUET since November 2026, where she coordinates the core team.",src:LINKS.cv,srcLabel:"Download CV"},
+ {id:"atlas",keys:["atlas","nasa","space apps","runners up","solo project atlas","atlas solo"],a:"ATLAS was a team project, not solo. Maryam's team Binary Knights finished Runners Up in Challenge #09 at NASA Space Apps Karachi, and her part was the data pipeline, EDA, tests and repo work. Team credit stays with the team.",src:LINKS.atlas,srcLabel:"ATLAS live demo"},
+ {id:"ssrn",keys:["ssrn","preprint","paper","research","chest x-ray","xray","accuracy is not enough"],a:"Maryam is sole author of the SSRN preprint Accuracy is not Enough, on chest X-ray classification. It is a preprint, not peer-reviewed, and it is not claimed for clinical use.",src:LINKS.portfolio,srcLabel:"Publications section"},
+ {id:"skkillo",keys:["skkillo","100/100","top scorer"],a:"Maryam was top scorer, 100/100, in the Skkillo Sync challenge.",src:LINKS.portfolio,srcLabel:"Proof section"},
+ {id:"hirebrief",keys:["hirebrief","hiring brief"],a:"HireBrief turns a one-sentence hiring brief into a structured hiring plan with a Brief Health Score. It is rule-based, not an LLM, and it is live free on Agensi.",src:LINKS.agensi,srcLabel:"Agensi creator page",src2:LINKS.hirebriefGh,src2Label:"GitHub"},
+ {id:"karachiwatts",keys:["karachiwatts","load shedding","load-shedding","real data karachi","karachi watts"],a:"KarachiWatts is a load-shedding prediction demo for Karachi built on synthetic data, and it is labelled synthetic wherever it is shown. It is not real grid data and no real-world accuracy is claimed.",src:LINKS.karachiwatts,srcLabel:"Live demo (synthetic)"},
+ {id:"drift",keys:["drift watch","driftwatch","mlops"],a:"Drift Watch is Maryam's solo IBM TechXchange Dev Day hackathon build, an MLOps sentinel watching model drift signals, with a recorded demo.",src:LINKS.drift,srcLabel:"GitHub"},
+ {id:"skyguard",keys:["skyguard","flood","heatwave"],a:"SkyGuard PK is Maryam's solo IBM AI Builders Challenge build: Random Forest flood and heatwave risk alerts for Pakistan on NASA POWER data.",src:LINKS.skyguard,srcLabel:"GitHub"},
+ {id:"education",keys:["education","degree","university","graduat","semester","parhai","تعلیم"],a:"Maryam is studying BS Artificial Intelligence at Dawood University, Karachi, and graduates in October 2028.",src:LINKS.cv,srcLabel:"Download CV"},
+ {id:"open",keys:["internship","open to","hire","job","collaborat","research collaboration","kaam karna","انٹرنشپ"],a:"Maryam is open to ML internships and research collaborations. The fastest way to reach her is LinkedIn, and her CV is one click away on this page.",src:LINKS.linkedin,srcLabel:"LinkedIn",src2:LINKS.cv,src2Label:"Download CV"},
+ {id:"contact",keys:["contact","email","reach","rabta","رابطہ","ای میل"],a:"You can reach Maryam on LinkedIn, or use the contact form at the end of this page, which opens your own email app. Her email shown in the form is maryam78sohail@gmail.com.",src:LINKS.linkedin,srcLabel:"LinkedIn"},
+ {id:"cv",keys:["cv","resume"],a:"Maryam's CV can be downloaded from the Download CV button on this page.",src:LINKS.cv,srcLabel:"Download CV (PDF)"},
+ {id:"github",keys:["github","code","repos"],a:"Maryam's code is on GitHub as maryamsohail32, including Shikayat Saathi, Stockroom, HireBrief and more.",src:LINKS.github,srcLabel:"GitHub profile"},
+ {id:"agensi",keys:["agensi","fiverr","skill","buy"],a:"Maryam publishes skills on Agensi, including Shikayat Saathi and HireBrief live free, and she is also on Fiverr as maryamsohail32.",src:LINKS.agensi,srcLabel:"Agensi creator page"},
+ {id:"urdu",keys:["urdu mein","roman urdu","اردو"],a:"Ji bilkul, aap Roman Urdu ya Urdu mein bhi pooch sakte hain. Maryam Urdu-first AI tools banati hain, jaise Shikayat Saathi, jo Urdu script, Roman Urdu aur English teeno mein kaam karta hai.",src:LINKS.shikayat,srcLabel:"Shikayat Saathi live demo"},
+ {id:"jobfit",keys:["fit for","suitable for our","our company","our team","join our"],a:"I cannot judge fit for a specific company or role from approved facts alone. Maryam is open to ML internships and research collaborations, so please send her the role details on LinkedIn and she will reply herself.",src:LINKS.linkedin,srcLabel:"LinkedIn"}
+];
+var FALLBACK={id:"unknown",a:"That is not in Maryam's approved information, so I will not guess. Please ask Maryam directly on LinkedIn, or try asking about her projects, her FlyRank numbers, or how to contact her.",src:LINKS.linkedin,srcLabel:"Ask Maryam on LinkedIn"};
+function norm(s){return " "+String(s||"").toLowerCase().replace(/[?!,]/g," ")+" ";}
+function match(list,q){for(var i=0;i<list.length;i++){var it=list[i];for(var j=0;j<it.keys.length;j++){if(q.indexOf(it.keys[j].toLowerCase())!==-1)return it;}}return null;}
+function askSaathi(question){
+  var q=norm(question);
+  var r=match(REFUSALS,q); if(r)return r;
+  var it=match(INTENTS,q); if(it)return it;
+  return FALLBACK;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={askSaathi:askSaathi,INTENTS:INTENTS,REFUSALS:REFUSALS,FALLBACK:FALLBACK};}
+if(typeof document==="undefined")return;
+var btn=document.getElementById("saathiBtn"),panel=document.getElementById("saathiPanel"),
+msgs=document.getElementById("saathiMsgs"),form=document.getElementById("saathiForm"),
+input=document.getElementById("saathiInput"),chips=document.getElementById("saathiChips"),
+stopBtn=document.getElementById("saathiStop"),greeted=false;
+var SUGGESTED=["What are her best projects?","Tell me the 0.76 to 0.62 story","Shikayat Saathi kya hai?","Is she open to internships?","How do I contact her?"];
+var SAATHI_SPK_SVG='<svg class="saathi-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="M4 4l16 16"/></svg>';
+var INTRO="Assalam o alaikum, I am Maryam's portfolio assistant. Maryam Sohail Ahmed builds ML systems that tell the truth about their numbers. Ask me about her projects, her evidence, or how to contact her.";
+var DOOR_SCRIPTS=[
+ "This is Shikayat Saathi with Saathi Guide, Maryam's solo Urdu complaint assistant. It passes 60 out of 60 tests and was user-tested with 12 people.",
+ "This is the Stockroom Inventory MCP Server, Maryam's solo build for inventory checks, low-stock alerts and draft purchase orders through the Model Context Protocol.",
+ "This is Al-Bayan, Maryam's cited verse retrieval app. It shows citations and sources with every result, and it is retrieval only, not generative tafseer."];
+var introDone=false,muted=false,interacted=false,speaking=false,currentText="",doorSpoken={};
+var speakingPill=document.getElementById("saathiSpeaking");
+function setSpeakingUI(on){
+  speaking=on;
+  if(speakingPill)speakingPill.classList.toggle("show",on);
+  stopBtn.style.display=on?"block":"none";
+  if(!on)currentText="";
+}
+function stopSpeaking(){
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  setSpeakingUI(false);
+}
+function speak(text,interrupt){
+  if(muted||!("speechSynthesis" in window))return false;
+  if(speaking&&!interrupt)return false;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.rate=1;
+  u.onend=function(){setSpeakingUI(false);};
+  u.onerror=function(){setSpeakingUI(false);};
+  currentText=text;setSpeakingUI(true);
+  speechSynthesis.speak(u);
+  return true;
+}
+stopBtn.addEventListener("click",stopSpeaking);
+document.getElementById("saathiSpeakingStop").addEventListener("click",stopSpeaking);
+function addMsg(text,who,src,srcLabel,src2,src2Label){
+  var d=document.createElement("div");d.className="saathi-msg "+(who==="user"?"saathi-user":"saathi-bot");
+  d.textContent=text;
+  if(src){var s=document.createElement("span");s.className="saathi-src";
+    var a=document.createElement("a");a.href=src;a.target="_blank";a.rel="noopener";a.textContent=srcLabel||src;s.appendChild(a);
+    if(src2){s.appendChild(document.createTextNode("  \u00b7  "));var a2=document.createElement("a");a2.href=src2;a2.target="_blank";a2.rel="noopener";a2.textContent=src2Label||src2;s.appendChild(a2);}
+    d.appendChild(s);}
+  if(who!=="user"&&"speechSynthesis" in window){
+    var b=document.createElement("button");b.className="saathi-speak";b.type="button";
+    b.setAttribute("aria-label","Listen to this answer with speaker");
+    b.innerHTML=SAATHI_SPK_SVG+"<span>Listen</span>";
+    b.addEventListener("click",function(){
+      if(speaking&&currentText===text){stopSpeaking();}
+      else speak(text,true);
+    });d.appendChild(b);}
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function ask(q){
+  addMsg(q,"user");
+  var r=askSaathi(q);
+  setTimeout(function(){addMsg(r.a,"bot",r.src,r.srcLabel,r.src2,r.src2Label);},250);
+}
+SUGGESTED.forEach(function(s){
+  var c=document.createElement("button");c.className="saathi-chip";c.type="button";c.textContent=s;
+  c.addEventListener("click",function(){ask(s);});chips.appendChild(c);
+});
+function openPanel(){
+  panel.classList.add("open");btn.setAttribute("aria-expanded","true");
+  document.body.classList.add("saathi-open");
+}
+function closePanel(){
+  panel.classList.remove("open");btn.setAttribute("aria-expanded","false");
+  document.body.classList.remove("saathi-open");
+}
+function playIntro(forceOpen){
+  if(speaking&&currentText===INTRO){stopSpeaking();return;}
+  if(forceOpen)openPanel();
+  if(!greeted){greeted=true;addMsg(INTRO,"bot");}
+  introDone=true;
+  var lab=document.getElementById("saathiWelcomeLabel");
+  if(lab)lab.textContent="Hear Maryam intro again";
+  speak(INTRO,true);
+}
+document.getElementById("saathiWelcome").addEventListener("click",function(){playIntro(true);});
+var muteBtn=document.getElementById("saathiMute");
+muteBtn.addEventListener("click",function(){
+  muted=!muted;
+  muteBtn.classList.toggle("is-muted",muted);
+  document.getElementById("saathiWelcome").classList.toggle("is-muted",muted);
+  document.getElementById("saathiMuteLabel").textContent=muted?"Muted":"Sound on";
+  muteBtn.setAttribute("aria-pressed",muted);
+  muteBtn.setAttribute("aria-label",muted?"Muted, tap to unmute":"Sound on, tap to mute");
+  if(muted)stopSpeaking();
+});
+btn.addEventListener("click",function(){
+  var open=panel.classList.contains("open");
+  if(open){closePanel();return;}
+  openPanel();
+  if(!introDone)playIntro(false);
+  else if(!greeted){greeted=true;addMsg(askSaathi("hello").a,"bot");}
+  input.focus();
+});
+document.getElementById("saathiClose").addEventListener("click",function(){
+  closePanel();stopSpeaking();
+});
+form.addEventListener("submit",function(e){
+  e.preventDefault();var q=input.value.trim();if(!q)return;input.value="";ask(q);
+});
+/* ---- voice triggers: entrance gate + project doors ---- */
+var gateDone=false,gateTimer=null;
+function scheduleGateIntro(){
+  if(introDone||muted)return;
+  var wait=gateDone?60:Math.max(60,1500-(Date.now()-window.__saathiLoadT));
+  clearTimeout(gateTimer);
+  gateTimer=setTimeout(function(){
+    gateDone=true;
+    if(interacted&&!introDone&&!muted)playIntro(false);
+  },wait);
+}
+window.__saathiLoadT=Date.now();
+setTimeout(function(){gateDone=true;},1500);
+try{
+  if(sessionStorage.getItem("saathiReplay")==="1"){
+    sessionStorage.removeItem("saathiReplay");
+    interacted=true;scheduleGateIntro();
+  }
+}catch(e){}
+var replayBtn=document.getElementById("replay");
+if(replayBtn)replayBtn.addEventListener("click",function(){
+  try{sessionStorage.setItem("saathiReplay","1");}catch(e){}
+},true);
+var skipBtn=document.getElementById("skip");
+if(skipBtn)skipBtn.addEventListener("click",function(){
+  interacted=true;gateDone=true;scheduleGateIntro();
+});
+["pointerdown","keydown","touchstart"].forEach(function(ev){
+  document.addEventListener(ev,function(){
+    if(!interacted){interacted=true;if(!gateDone)scheduleGateIntro();}
+  },{passive:true});
+});
+function speakDoor(i,explicit){
+  if(doorSpoken[i]||muted||!interacted)return;
+  if(speaking&&!explicit)return;
+  var script=DOOR_SCRIPTS[i];if(!script)return;
+  if(speak(script,explicit)){
+    doorSpoken[i]=true;introDone=true;
+    addMsg(script,"bot");
+  }
+}
+var doorEls=[].slice.call(document.querySelectorAll(".door"));
+doorEls.forEach(function(d,i){
+  d.addEventListener("click",function(e){
+    if(e.target.closest("a"))return;
+    interacted=true;
+    setTimeout(function(){if(d.classList.contains("open"))speakDoor(i,true);},30);
+  });
+  d.addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    interacted=true;
+    setTimeout(function(){if(d.classList.contains("open"))speakDoor(i,true);},30);
+  });
+  var hoverTimer=null;
+  d.addEventListener("pointerenter",function(e){
+    if(e.pointerType!=="mouse")return;
+    hoverTimer=setTimeout(function(){speakDoor(i,false);},450);
+  });
+  d.addEventListener("pointerleave",function(){clearTimeout(hoverTimer);});
+});
+window.__saathiState=function(){
+  return {interacted:interacted,introDone:introDone,muted:muted,speaking:speaking,
+    currentText:currentText,doorSpoken:Object.keys(doorSpoken),gateDone:gateDone};
+};
+if(location.hash.indexOf("saathi")!==-1){
+  openPanel();
+  if(!greeted){greeted=true;addMsg(INTRO,"bot");addMsg("What are her best projects?","user");
+  var r0=askSaathi("What are her best projects?");addMsg(r0.a,"bot",r0.src,r0.srcLabel);}
+}
+window.__askSaathi=askSaathi;
+})();
+</script>
+
 </body>
 </html>
