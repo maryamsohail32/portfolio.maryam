@@ -435,6 +435,9 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
 .mcard{display:flex;flex-direction:column;padding:26px;border:1px solid var(--line);border-radius:24px;
   background:linear-gradient(150deg,rgba(13,44,85,.78),rgba(6,22,44,.94));transition:.3s}
 .mcard:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.65)}
+.mcard .shot{overflow:hidden;border-radius:16px;border:1px solid var(--line);margin:-6px -6px 18px}
+.mcard .shot img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;transition:transform .45s ease}
+.mcard:hover .shot img{transform:scale(1.05)}
 .mcard .kind{color:var(--lav);letter-spacing:.24em;text-transform:uppercase;font-size:12px}
 .mcard h4{font-size:24px;line-height:1.3;margin:10px 0 8px}
 .mcard p{color:var(--muted);line-height:1.6;font-size:16px}
@@ -596,35 +599,35 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
   <p class="sub reveal">Simple cards for the rest of the work: what each one does, whether it was
     solo, team or synthetic, and a live demo or code link wherever one is verified.</p>
   <div class="moregrid">
-    <article class="mcard reveal"><p class="kind">Solo, rule-based</p><h4>HireBrief</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-hirebrief.png" alt="HireBrief homepage dashboard, one sentence in, a hiring plan out" loading="lazy"></div><p class="kind">Solo, rule-based</p><h4>HireBrief</h4>
       <p>Turns a one-sentence hiring brief into a structured hiring plan with a Brief Health Score. Rule-based, not an LLM.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; live free on Agensi, 27 tests in the public repo</p>
       <div class="doorlinks"><a href="https://www.agensi.io/creators/maryam-sohail-ahmed">Agensi, live free</a>
       <a href="https://github.com/maryamsohail32/HireBrief">GitHub</a></div></article>
-    <article class="mcard reveal"><p class="kind">Team, Binary Knights</p><h4>ATLAS</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-atlas.png" alt="ATLAS lunar analog survey console dashboard" loading="lazy"></div><p class="kind">Team, Binary Knights</p><h4>ATLAS</h4>
       <p>NASA Space Apps build for Challenge #09 in Karachi, finished Runners Up with team Binary Knights.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; team credit, my part was data pipeline, EDA, tests and repo</p>
       <div class="doorlinks"><a href="https://atlas-ml-cca.netlify.app">Live demo</a>
       <a href="https://github.com/abdulhayykhan/ATLAS">GitHub</a></div></article>
-    <article class="mcard reveal"><p class="kind">Solo, assisted tool</p><h4>Assisted Outreach Assistant</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-outreach.png" alt="Assisted Outreach Assistant GitHub README, no live dashboard" loading="lazy"></div><p class="kind">Solo, assisted tool</p><h4>Assisted Outreach Assistant</h4>
       <p>Drafts outreach from profile text the user pastes in. The user reviews and sends every message herself.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; public repo, no scraping, no auto-send, no password ever entered</p>
       <div class="doorlinks"><a href="https://github.com/maryamsohail32/assisted-outreach-assistant">GitHub</a></div></article>
-    <article class="mcard reveal"><p class="kind">Team, unpublished</p><h4>Pakistan AQI Predictor</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-aqi.png" alt="Pakistan AQI Predictor dashboard with city map and AQI gauges" loading="lazy"></div><p class="kind">Team, unpublished</p><h4>Pakistan AQI Predictor</h4>
       <p>Four-author ANN lab project predicting air quality across five Pakistani cities from hourly records.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; MAE 30.3 and R2 0.79, team work, paper unpublished</p>
       <div class="doorlinks"><a href="https://github.com/maryamsohail32/pakistan-aqi-predictor">GitHub</a></div></article>
-    <article class="mcard reveal"><p class="kind">Solo, synthetic data</p><h4>KarachiWatts</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-karachiwatts.png" alt="KarachiWatts chatbot homepage from the live demo" loading="lazy"></div><p class="kind">Solo, synthetic data</p><h4>KarachiWatts</h4>
       <p>Load-shedding prediction demo for Karachi, built on synthetic data and labelled synthetic wherever shown.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; synthetic demo only, not real grid data or accuracy</p>
       <div class="doorlinks"><a href="https://karachiwatts-msa.streamlit.app">Live demo</a>
       <a href="https://github.com/maryamsohail32/KarachiWatts">GitHub</a></div></article>
-    <article class="mcard reveal"><p class="kind">Solo, hackathon</p><h4>Drift Watch</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-drift-watch.png" alt="Drift Watch MLOps Sentinel dashboard" loading="lazy"></div><p class="kind">Solo, hackathon</p><h4>Drift Watch</h4>
       <p>Solo IBM TechXchange Dev Day hackathon build watching model drift signals before they hurt quietly.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; completed hackathon build with a recorded demo</p>
       <div class="doorlinks"><a href="https://youtu.be/aeO-19O8ZTo">Demo video</a>
       <a href="https://github.com/maryamsohail32/drift-watch">GitHub</a></div></article>
-    <article class="mcard reveal"><p class="kind">Solo, challenge</p><h4>SkyGuard PK</h4>
+    <article class="mcard reveal"><div class="shot"><img src="assets/card-skyguard.png" alt="SkyGuard PK homepage, flood and heatwave risk alerts for Pakistan" loading="lazy"></div><p class="kind">Solo, challenge</p><h4>SkyGuard PK</h4>
       <p>Random Forest flood and heatwave prediction for Pakistan on NASA POWER data, IBM AI Builders Challenge.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; public repo with model and data pipeline</p>
       <div class="doorlinks"><a href="https://github.com/maryamsohail32/skyguard-pk">GitHub</a></div></article>
