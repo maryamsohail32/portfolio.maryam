@@ -607,7 +607,7 @@ img{max-width:100%}
     <div class="scorefix" aria-label="Random Forest Precision at 50 corrected from 0.76 to 0.62, below the base rate of 0.628.">
       <span class="sf-label">Random Forest Precision@50</span>
       <span class="sf-old">0.76</span><span class="sf-arrow" aria-hidden="true">&rarr;</span><span class="sf-new">0.62</span>
-      <span class="sf-cap">I caught the label artifact. Base rate is 0.628.</span>
+      <span class="sf-cap">Precision@50 of 0.76. Would you trust it?</span>
     </div>
     <p class="lede">I am an AI and ML engineering student who ships <b>Urdu-first AI tools</b>,
       evaluates models honestly, and shows the evidence with every claim: what was observed,
@@ -711,8 +711,8 @@ img{max-width:100%}
   <p class="sub reveal">Simple cards for the rest of the work: what each one does, whether it was
     solo, team or synthetic, and a live demo or code link wherever one is verified.</p>
   <div class="moregrid" id="moreProjectsExtra">
-    <article class="mcard reveal"><div class="shot"><div class="flyshot" role="img" aria-label="FlyRank Precision at 50 corrected from 0.76 to 0.62"><div><s>0.76</s> &rarr; <span>0.62</span><small>Precision@50, corrected</small></div></div></div><p class="kind">Experience, ML internship</p><h4>FlyRank Evaluation Audit</h4>
-      <p>Caught a label artifact in content opportunity scoring on 187,778 labelled pages and rebuilt the evaluation at client level.</p>
+    <article class="mcard reveal"><div class="shot"><div class="flyshot" role="img" aria-label="FlyRank Precision at 50 reported as 0.76"><div><span>0.76</span> &rarr; <span>?</span><small>Precision@50, make your call below</small></div></div></div><p class="kind">Experience, ML internship</p><h4>FlyRank Evaluation Audit</h4>
+      <p>Evaluation audit on 187,778 labelled pages. The full record opens after you make your call in the section below.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; claimed RF 0.76, corrected LR 0.68 and RF 0.62, base rate 0.628, unseen holdout LR 0.40 and RF 0.34</p>
       <div class="doorlinks"><a href="#mistakes">See the evidence</a>
       <a href="#deep-dives">Technical deep dive</a></div></article>
@@ -754,10 +754,9 @@ img{max-width:100%}
 
 <section class="block" id="mistakes">
   <p class="seclabel reveal"><b>03</b>&nbsp; Mistakes I caught</p>
-  <h2 class="reveal">The score looked great. <em>It was lying.</em></h2>
+  <h2 class="reveal">The score looked great. <em>Would you trust it?</em></h2>
   <p class="sub reveal">During my FlyRank internship a model reported Precision@50 of 0.76.
-    I found the label artifact inflating it, rebuilt the split at client level, and reported
-    the honest numbers instead. Tap a view to compare.</p>
+    Make your call, then see what I found.</p>
 
   <div class="shipbox reveal" aria-labelledby="shipTitle">
     <h3 id="shipTitle">Would you <em>ship this model?</em></h3>
@@ -768,14 +767,14 @@ img{max-width:100%}
       <button type="button" id="shipIt">Ship it</button>
       <button type="button" id="checkFirst" class="check">Check it first</button>
     </div>
-    <p class="shipmsg" id="shipMsg" aria-live="polite">A strong-looking score. Decide before you see the full record below.</p>
+    <p class="shipmsg" id="shipMsg" aria-live="polite">A strong-looking score. The full record stays locked until you decide.</p>
     <div id="holdoutReveal" hidden>
       <button type="button" class="shipreset" id="revealHoldout">Reveal the unseen holdout</button>
       <p class="shipmsg" id="holdoutMsg" hidden><b>Unseen May 2026 holdout:</b> Logistic Regression 0.40 and Random Forest 0.34, both below the 0.628 base rate.</p>
     </div>
     <button type="button" class="shipreset" id="shipReset" hidden>Reset decision</button>
   </div>
-  <div class="mistake reveal">
+  <div class="mistake reveal" id="fullRecord" hidden aria-label="Full FlyRank evaluation record">
     <div class="controls" style="border-top:none;border-bottom:1px solid var(--line)">
       <button type="button" class="mtab" data-view="claimed">Claimed</button>
       <button type="button" class="mtab active" data-view="corrected">Corrected</button>
@@ -812,12 +811,12 @@ img{max-width:100%}
       <div class="flow" aria-label="Shikayat Saathi workflow diagram">
         <div class="node"><b>Input</b>Voice or text, Urdu, Roman Urdu or English</div><div class="arrow">&rarr;</div>
         <div class="node"><b>Saathi Guide</b>Asks only for missing facts, step by step</div><div class="arrow">&rarr;</div>
-        <div class="node"><b>Supervisor</b>Routes drafting, evidence and format checks</div><div class="arrow">&rarr;</div>
-        <div class="node"><b>Validator</b>Checks names, dates, evidence and placeholders</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Drafter</b>Writes the letter from collected facts</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Critic</b>Rule checks flag issues, draft returns for revision</div><div class="arrow">&rarr;</div>
         <div class="node"><b>Output</b>Letter, summary and ticket, user reviews before sending</div>
       </div>
       <div class="deepgrid">
-        <div><b>Agent responsibilities</b><p>Guide collects facts, drafting agents write in the chosen language, validator blocks unsupported claims and missing evidence.</p></div>
+        <div><b>Agent responsibilities</b><p>Guide collects facts and asks for missing ones. The deterministic critic flags numbers that appear in no collected fact, a missing subject or request, a changed amount and threat language, then sends the draft back for revision, up to a revision limit. It does not block every unsupported claim, so the user reviews before sending.</p></div>
         <div><b>Testing</b><p>60/60 tests and user testing with 12 people, 11 peers and 1 teacher.</p></div>
         <div><b>Error handling</b><p>Unclear voice transcripts are shown for review, missing facts become questions, and the result stays writing help, not legal advice.</p></div>
       </div>
@@ -833,8 +832,8 @@ img{max-width:100%}
         <div class="node"><b>Neon Postgres</b>Tenant-scoped inventory records</div>
       </div>
       <div class="deepgrid">
-        <div><b>Authentication</b><p>Requests are checked before tools run, and purchase orders remain drafts for human approval.</p></div>
-        <div><b>Multi-tenancy</b><p>Each shop's records are scoped to its tenant so one shop cannot read another shop's stock.</p></div>
+        <div><b>Authentication</b><p>Better Auth OAuth sign-in. Tenant context is resolved per request from the verified token, membership and role are re-checked, and no tool accepts a company or user ID as input. Purchase orders need manager approval.</p></div>
+        <div><b>Multi-tenancy</b><p>Business rows carry org_id and Neon row-level security is set per transaction from the resolved tenant context, with cross-tenant tests. Switching company means reconnecting as that company. No live payments are claimed.</p></div>
         <div><b>Evidence</b><p>Tested in ChatGPT and Claude. Feedback came from 3 demo viewers and, separately, 5 potential users. No live payments are claimed.</p></div>
       </div>
       <div class="doorlinks" style="margin-top:18px"><a href="https://youtu.be/QHe5g2zCYaI">Demo video</a><a href="https://github.com/maryamsohail32/learn-mcp">GitHub</a></div>
@@ -1359,14 +1358,14 @@ window.__askSaathi=askSaathi;
 /* Would you ship this model */
 (function(){
  var score=document.getElementById('shipScore'),fill=document.getElementById('shipFill'),msg=document.getElementById('shipMsg');
- var ship=document.getElementById('shipIt'),check=document.getElementById('checkFirst'),reset=document.getElementById('shipReset');
+ var ship=document.getElementById('shipIt'),check=document.getElementById('checkFirst'),reset=document.getElementById('shipReset'),record=document.getElementById('fullRecord');
  var revealWrap=document.getElementById('holdoutReveal'),reveal=document.getElementById('revealHoldout'),hold=document.getElementById('holdoutMsg');
  if(!score)return;
- function set(v,text){score.textContent=v.toFixed(2);fill.style.width=(v*100)+'%';msg.innerHTML=text;reset.hidden=false;}
+ function set(v,text){score.textContent=v.toFixed(2);fill.style.width=(v*100)+'%';msg.innerHTML=text;reset.hidden=false;record.hidden=false;}
  ship.addEventListener('click',function(){set(0.34,'<b>You shipped it.</b> On unseen data Random Forest scored 0.34, below the 0.628 base rate.');revealWrap.hidden=true;});
  check.addEventListener('click',function(){set(0.62,'<b>Good call.</b> A label artifact was inflating the score. Corrected Random Forest is 0.62.');revealWrap.hidden=false;hold.hidden=true;reveal.hidden=false;});
  reveal.addEventListener('click',function(){hold.hidden=false;reveal.hidden=true;});
- reset.addEventListener('click',function(){score.textContent='0.76';fill.style.width='76%';msg.textContent='A strong-looking score. Decide before you see the full record below.';revealWrap.hidden=true;hold.hidden=true;reset.hidden=true;ship.focus();});
+ reset.addEventListener('click',function(){score.textContent='0.76';fill.style.width='76%';msg.textContent='A strong-looking score. The full record stays locked until you decide.';record.hidden=true;revealWrap.hidden=true;hold.hidden=true;reset.hidden=true;ship.focus();});
 })();
 </script>
 </body>
