@@ -551,6 +551,31 @@ img{max-width:100%}
   .proof p{font-size:15px}
   .door{height:790px}
 }
+
+/* reviewer improvements */
+.shipbox{margin:28px 0;padding:26px;border:1px solid var(--line);border-radius:22px;background:rgba(10,34,66,.72)}
+.shipbox h3{font-size:clamp(26px,3vw,38px);margin-bottom:8px}.shipbox h3 em{color:var(--lav)}
+.shipscore{font-size:clamp(42px,7vw,76px);font-weight:700;color:#fff;line-height:1;margin:18px 0 6px}
+.shiprail{height:18px;background:#071a30;border:1px solid var(--line);border-radius:999px;position:relative;margin:18px 0 28px}
+.shipfill{height:100%;width:76%;border-radius:999px;background:linear-gradient(90deg,#0e7490,var(--teal));transition:width .8s ease}
+.shipbase{position:absolute;left:62.8%;top:-6px;bottom:-6px;width:2px;background:var(--lav)}
+.shipbase span{position:absolute;top:24px;left:-42px;color:var(--lav);font-size:13px;white-space:nowrap}
+.shipbtns{display:flex;gap:12px;flex-wrap:wrap}.shipbtns button,.shipreset{font:700 16px Georgia,serif;border-radius:999px;padding:13px 24px;cursor:pointer;border:1px solid rgba(45,212,191,.65);background:#0d2c4a;color:#fff}
+.shipbtns button:focus-visible,.shipreset:focus-visible,summary:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+.shipbtns .check{background:linear-gradient(120deg,#0f766e,#0e7490)}
+.shipmsg{margin-top:18px;color:var(--muted);font-size:18px;line-height:1.55}.shipmsg b{color:#fff}
+.shipreset{margin-top:14px;padding:9px 18px;font-size:14px}
+.deepdives{margin-top:54px}.deep{border:1px solid var(--line);border-radius:20px;background:rgba(10,34,66,.62);margin:16px 0;overflow:hidden}
+.deep summary{cursor:pointer;padding:22px 24px;font-size:clamp(21px,2.4vw,28px);font-weight:700;list-style:none}
+.deep summary::-webkit-details-marker{display:none}.deep summary span{color:var(--teal);font-size:14px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:6px}
+.deepbody{padding:0 24px 24px;color:var(--muted);line-height:1.6}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:18px 0}
+.node{flex:1 1 130px;border:1px solid rgba(45,212,191,.45);border-radius:14px;padding:14px;background:#071a30;color:#e8f1f8}
+.node b{color:var(--teal);display:block;margin-bottom:5px}.arrow{align-self:center;color:var(--lav);font-size:22px}
+.deepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.deepgrid div{border-top:1px solid var(--line);padding-top:12px}.deepgrid b{color:#fff}
+@media(max-width:640px){.shipbox{padding:20px}.shipbtns button{flex:1}.deep summary,.deepbody{padding-left:18px;padding-right:18px}.arrow{transform:rotate(90deg);margin:auto}}
+@media(prefers-reduced-motion:reduce){.shipfill{transition:none}}
 </style>
 </head>
 <body>
@@ -652,7 +677,7 @@ img{max-width:100%}
         <p class="case"><b>Problem:</b> small shops track stock by memory and reorder too late.</p>
         <p class="case"><b>My contribution:</b> MCP server across FDE Steps 00 to 21, inventory checks, low-stock alerts and draft purchase orders.</p>
         <div class="tags">
-          <p class="tagline obs"><b>OBSERVED</b>&nbsp; Steps 00 to 21 submitted, demo recorded</p>
+          <p class="tagline obs"><b>OBSERVED</b>&nbsp; Steps 00 to 21 submitted, tested in ChatGPT and Claude, feedback from 3 demo viewers and separately 5 potential users</p>
           <p class="tagline not"><b>NOT CLAIMED</b>&nbsp; no live payments, orders need human approval</p>
         </div>
         <div class="doorlinks"><a href="https://youtu.be/QHe5g2zCYaI">Demo video</a>
@@ -672,7 +697,7 @@ img{max-width:100%}
           <p class="tagline obs"><b>OBSERVED</b>&nbsp; live app, citations shown with results</p>
           <p class="tagline not"><b>NOT CLAIMED</b>&nbsp; retrieval only, not generative tafseer</p>
         </div>
-        <div class="doorlinks"><a href="https://maryam-al-bayan.pages.dev/">Live demo</a></div>
+        <div class="doorlinks"><a href="https://maryam-al-bayan.pages.dev/">Live demo</a><a href="https://github.com/maryamsohail32/AlBayan">GitHub</a></div>
         </div></div>
       <div class="glow"></div>
       <div class="leaf"><p class="tag">Door three</p><h4>Al-Bayan</h4><div class="ring"></div>
@@ -727,6 +752,23 @@ img{max-width:100%}
   <p class="sub reveal">During my FlyRank internship a model reported Precision@50 of 0.76.
     I found the label artifact inflating it, rebuilt the split at client level, and reported
     the honest numbers instead. Tap a view to compare.</p>
+
+  <div class="shipbox reveal" aria-labelledby="shipTitle">
+    <h3 id="shipTitle">Would you <em>ship this model?</em></h3>
+    <p class="sub">Random Forest Precision@50</p>
+    <div class="shipscore" id="shipScore" aria-live="polite">0.76</div>
+    <div class="shiprail" aria-hidden="true"><div class="shipfill" id="shipFill"></div><div class="shipbase"><span>base rate 0.628</span></div></div>
+    <div class="shipbtns">
+      <button type="button" id="shipIt">Ship it</button>
+      <button type="button" id="checkFirst" class="check">Check it first</button>
+    </div>
+    <p class="shipmsg" id="shipMsg" aria-live="polite">A strong-looking score. Decide before you see the full record below.</p>
+    <div id="holdoutReveal" hidden>
+      <button type="button" class="shipreset" id="revealHoldout">Reveal the unseen holdout</button>
+      <p class="shipmsg" id="holdoutMsg" hidden><b>Unseen May 2026 holdout:</b> Logistic Regression 0.40 and Random Forest 0.34, both below the 0.628 base rate.</p>
+    </div>
+    <button type="button" class="shipreset" id="shipReset" hidden>Reset decision</button>
+  </div>
   <div class="mistake reveal">
     <div class="controls" style="border-top:none;border-bottom:1px solid var(--line)">
       <button type="button" class="mtab" data-view="claimed">Claimed</button>
@@ -753,6 +795,61 @@ img{max-width:100%}
   </div>
 </section>
 
+
+<section class="block" id="deep-dives">
+  <p class="seclabel reveal"><b>Deep dives</b>&nbsp; How the strongest work was built</p>
+  <h2 class="reveal">Open a project. <em>See the workings.</em></h2>
+  <p class="sub reveal">Three expandable technical walkthroughs for interviewers who want more than a summary.</p>
+  <div class="deepdives">
+  <details class="deep reveal"><summary><span>Technical deep dive</span>Shikayat Saathi: workflow, agents and failure handling</summary>
+    <div class="deepbody">
+      <div class="flow" aria-label="Shikayat Saathi workflow diagram">
+        <div class="node"><b>Input</b>Voice or text, Urdu, Roman Urdu or English</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Saathi Guide</b>Asks only for missing facts, step by step</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Supervisor</b>Routes drafting, evidence and format checks</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Validator</b>Checks names, dates, evidence and placeholders</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Output</b>Letter, summary and ticket, user reviews before sending</div>
+      </div>
+      <div class="deepgrid">
+        <div><b>Agent responsibilities</b><p>Guide collects facts, drafting agents write in the chosen language, validator blocks unsupported claims and missing evidence.</p></div>
+        <div><b>Testing</b><p>60/60 tests and user testing with 12 people, 11 peers and 1 teacher.</p></div>
+        <div><b>Error handling</b><p>Unclear voice transcripts are shown for review, missing facts become questions, and the result stays writing help, not legal advice.</p></div>
+      </div>
+      <div class="doorlinks" style="margin-top:18px"><a href="https://shikayat-saathi-msa.streamlit.app/">Live demo</a><a href="https://github.com/maryamsohail32/shikayat-saathi">GitHub</a></div>
+    </div></details>
+  <details class="deep reveal"><summary><span>Technical deep dive</span>Stockroom Inventory: MCP, tools, data and tenancy</summary>
+    <div class="deepbody">
+      <div class="flow" aria-label="Stockroom MCP architecture diagram">
+        <div class="node"><b>MCP host</b>ChatGPT or Claude starts the conversation</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>MCP client</b>Sends typed tool calls over the protocol</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Stockroom server</b>Cloudflare Worker validates every request</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Tools</b>Stock check, low-stock alerts, draft purchase orders</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Neon Postgres</b>Tenant-scoped inventory records</div>
+      </div>
+      <div class="deepgrid">
+        <div><b>Authentication</b><p>Requests are checked before tools run, and purchase orders remain drafts for human approval.</p></div>
+        <div><b>Multi-tenancy</b><p>Each shop's records are scoped to its tenant so one shop cannot read another shop's stock.</p></div>
+        <div><b>Evidence</b><p>Tested in ChatGPT and Claude. Feedback came from 3 demo viewers and, separately, 5 potential users. No live payments are claimed.</p></div>
+      </div>
+      <div class="doorlinks" style="margin-top:18px"><a href="https://youtu.be/QHe5g2zCYaI">Demo video</a><a href="https://github.com/maryamsohail32/learn-mcp">GitHub</a></div>
+    </div></details>
+  <details class="deep reveal"><summary><span>Technical deep dive</span>FlyRank: original score, leakage artifact and holdout</summary>
+    <div class="deepbody">
+      <div class="flow" aria-label="FlyRank evaluation correction diagram">
+        <div class="node"><b>Original</b>Random Forest Precision@50 reported 0.76</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Problem</b>A label artifact and split design inflated the score</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Corrected</b>Client-level split: LR 0.68, RF 0.62, base 0.628</div><div class="arrow">&rarr;</div>
+        <div class="node"><b>Unseen holdout</b>May 2026: LR 0.40, RF 0.34, both below base</div>
+      </div>
+      <div class="deepgrid">
+        <div><b>Data</b><p>187,778 labelled pages, evaluated with DuckDB and a client-level split.</p></div>
+        <div><b>Decision</b><p>The corrected and holdout numbers were reported instead of stopping at the attractive 0.76.</p></div>
+        <div><b>Limit</b><p>Internship analysis, not a deployed production system.</p></div>
+      </div>
+    </div></details>
+  </div>
+</section>
+
 <section class="block" id="journey">
   <p class="seclabel reveal"><b>04</b>&nbsp; Journey</p>
   <h2 class="reveal">Where the <em>evidence</em> comes from.</h2>
@@ -761,8 +858,10 @@ img{max-width:100%}
   <div class="timeline">
     <div class="titem reveal"><p class="when">1 Jul to 7 Sep 2026</p>
       <h4>Machine Learning Intern, FlyRank</h4>
-      <p>Content opportunity scoring on 187,778 labelled pages. Caught the label artifact,
-        rebuilt the evaluation at client level and reported corrected numbers with limits.</p></div>
+      <p>Content opportunity scoring on 187,778 labelled pages with DuckDB. Caught the label
+        artifact behind the claimed RF Precision@50 of 0.76, rebuilt the evaluation at client
+        level, reported corrected LR 0.68 and RF 0.62 against the 0.628 base rate, then checked
+        an unseen May 2026 holdout where both models fell below base rate.</p></div>
     <div class="titem reveal"><p class="when">Sep to Dec 2026</p>
       <h4>AI Trainee, Python for AI, Ashri Tech</h4>
       <p>Built Shikayat Saathi with Saathi Guide as the trainee project: LangGraph, RAG,
@@ -804,7 +903,10 @@ img{max-width:100%}
     <div class="pcard reveal"><p class="kind">SSRN Preprint</p>
       <h4>Accuracy is not Enough</h4>
       <p>Sole-author preprint on chest X-ray classification, posted September 2026.
-        Not peer-reviewed, and labelled that way everywhere.</p></div>
+        RSNA data, 26,684 X-rays, patient-level split. MobileNetV2 AUC 0.838 and recall 0.85.
+        Not peer-reviewed and not claimed for clinical use.</p>
+      <div class="doorlinks"><a href="https://papers.ssrn.com/abstract=7453339">Read on SSRN</a>
+      <a href="https://github.com/maryamsohail32/ChestXRay-CNN-Temporal-Analysis">GitHub</a></div></div>
     <div class="pcard reveal"><p class="kind">Dataset Contribution</p>
       <h4>RaahIQ, Karachi commute data</h4>
       <p>Feedback and verification contributor, not co-author. Zenodo DOI 10.5281/zenodo.23638165.</p></div>
@@ -1240,5 +1342,19 @@ window.__askSaathi=askSaathi;
 })();
 </script>
 
+<script>
+/* Would you ship this model */
+(function(){
+ var score=document.getElementById('shipScore'),fill=document.getElementById('shipFill'),msg=document.getElementById('shipMsg');
+ var ship=document.getElementById('shipIt'),check=document.getElementById('checkFirst'),reset=document.getElementById('shipReset');
+ var revealWrap=document.getElementById('holdoutReveal'),reveal=document.getElementById('revealHoldout'),hold=document.getElementById('holdoutMsg');
+ if(!score)return;
+ function set(v,text){score.textContent=v.toFixed(2);fill.style.width=(v*100)+'%';msg.innerHTML=text;reset.hidden=false;}
+ ship.addEventListener('click',function(){set(0.34,'<b>You shipped it.</b> On unseen data Random Forest scored 0.34, below the 0.628 base rate.');revealWrap.hidden=true;});
+ check.addEventListener('click',function(){set(0.62,'<b>Good call.</b> A label artifact was inflating the score. Corrected Random Forest is 0.62.');revealWrap.hidden=false;hold.hidden=true;reveal.hidden=false;});
+ reveal.addEventListener('click',function(){hold.hidden=false;reveal.hidden=true;});
+ reset.addEventListener('click',function(){score.textContent='0.76';fill.style.width='76%';msg.textContent='A strong-looking score. Decide before you see the full record below.';revealWrap.hidden=true;hold.hidden=true;reset.hidden=true;ship.focus();});
+})();
+</script>
 </body>
 </html>
