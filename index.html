@@ -441,6 +441,7 @@ body.settled .sf-new{opacity:1;transform:none;animation:none}
 .mcard .shot{overflow:hidden;border-radius:16px;border:1px solid var(--line);margin:-6px -6px 18px}
 .mcard .shot img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;transition:transform .45s ease}
 .mcard:hover .shot img{transform:scale(1.05)}
+.flyshot{display:flex;align-items:center;justify-content:center;gap:14px;aspect-ratio:16/10;background:linear-gradient(135deg,#0b2340,#102a4a);color:#fff;font-size:34px;font-weight:700}.flyshot s{color:#c4b5fd;text-decoration-thickness:3px}.flyshot span{color:var(--teal)}.flyshot small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:6px}
 .mcard .kind{color:var(--lav);letter-spacing:.24em;text-transform:uppercase;font-size:12px}
 .mcard h4{font-size:24px;line-height:1.3;margin:10px 0 8px}
 .mcard p{color:var(--muted);line-height:1.6;font-size:16px}
@@ -710,6 +711,11 @@ img{max-width:100%}
   <p class="sub reveal">Simple cards for the rest of the work: what each one does, whether it was
     solo, team or synthetic, and a live demo or code link wherever one is verified.</p>
   <div class="moregrid" id="moreProjectsExtra">
+    <article class="mcard reveal"><div class="shot"><div class="flyshot" role="img" aria-label="FlyRank Precision at 50 corrected from 0.76 to 0.62"><div><s>0.76</s> &rarr; <span>0.62</span><small>Precision@50, corrected</small></div></div></div><p class="kind">Experience, ML internship</p><h4>FlyRank Evaluation Audit</h4>
+      <p>Caught a label artifact in content opportunity scoring on 187,778 labelled pages and rebuilt the evaluation at client level.</p>
+      <p class="obs"><b>OBSERVED</b>&nbsp; claimed RF 0.76, corrected LR 0.68 and RF 0.62, base rate 0.628, unseen holdout LR 0.40 and RF 0.34</p>
+      <div class="doorlinks"><a href="#mistakes">See the evidence</a>
+      <a href="#deep-dives">Technical deep dive</a></div></article>
     <article class="mcard reveal"><div class="shot"><img src="assets/card-hirebrief.png" alt="HireBrief homepage dashboard, one sentence in, a hiring plan out" loading="lazy"></div><p class="kind">Solo, rule-based</p><h4>HireBrief</h4>
       <p>Turns a one-sentence hiring brief into a structured hiring plan with a Brief Health Score. Rule-based, not an LLM.</p>
       <p class="obs"><b>OBSERVED</b>&nbsp; live free on Agensi, 27 tests in the public repo</p>
@@ -864,8 +870,11 @@ img{max-width:100%}
         an unseen May 2026 holdout where both models fell below base rate.</p></div>
     <div class="titem reveal"><p class="when">Sep to Dec 2026</p>
       <h4>AI Trainee, Python for AI, Ashri Tech</h4>
-      <p>Built Shikayat Saathi with Saathi Guide as the trainee project: LangGraph, RAG,
-        LLM APIs and 60/60 tests, user-tested with 12 people.</p></div>
+      <p><b>My individual contribution:</b> I designed and built Shikayat Saathi with Saathi
+        Guide end to end as my trainee project, LangGraph workflow, voice and text input,
+        trilingual letter drafting, validation checks and 60/60 tests, user-tested with 12 people.</p>
+      <div class="doorlinks" style="margin-top:12px"><a href="https://shikayat-saathi-msa.streamlit.app/">Shikayat Saathi live demo</a>
+      <a href="https://github.com/maryamsohail32/shikayat-saathi">GitHub</a></div></div>
     <div class="titem reveal"><p class="when">Since Nov 2026</p>
       <h4>HR Coordinator, AICP-DUET</h4>
       <p>Coordination for the AI society at Dawood University, including the Annual Report 2026.</p></div>
@@ -874,8 +883,8 @@ img{max-width:100%}
   <p class="seclabel reveal" style="margin-top:56px"><b>Tools</b>&nbsp; I have shipped with</p>
   <div class="skillgrid">
     <div class="skill reveal"><h4>Languages</h4><p>Python, SQL, TypeScript, C++ (university lab work)</p></div>
-    <div class="skill reveal"><h4>ML and Data</h4><p>Pandas, NumPy, Scikit-learn, TensorFlow, Keras, DuckDB, leakage and validation audits</p></div>
-    <div class="skill reveal"><h4>LLM and Agents</h4><p>LangGraph, LangChain, MCP, RAG</p></div>
+    <div class="skill reveal"><h4>ML and Data</h4><p>Pandas, NumPy, Scikit-learn, TensorFlow, Keras, DuckDB, leakage and validation audits, used in the FlyRank evaluation and SSRN study</p></div>
+    <div class="skill reveal"><h4>LLM and Agents</h4><p>LangGraph, LangChain, MCP, RAG, Groq LLM and Whisper, Claude API, Hugging Face, shipped in Shikayat Saathi and Stockroom</p></div>
     <div class="skill reveal"><h4>Build and Deploy</h4><p>Streamlit, Flask, React, Cloudflare Workers and Pages, Neon Postgres, Supabase, Vercel, Git, pytest</p></div>
   </div>
 
@@ -885,8 +894,9 @@ img{max-width:100%}
       <h4>BS Artificial Intelligence, DUET Karachi</h4>
       <p style="color:var(--teal);font-size:19px"><b>5th semester &middot; CGPA 3.69</b></p>
       <p>Expected graduation October 2028. Position-holder merit scholarship, 1st and 2nd year.</p>
-      <p>Certificates: Anthropic Academy, Building with the Claude API, Introduction to Model
-        Context Protocol, MCP Advanced Topics. IBM Introduction to AI.</p></div>
+      <p>Certificates: FlyRank Machine Learning Internship, 1 Jul to 7 Sep 2026. FlyRank
+        AI Fluency, 1 Jul to 6 Sep 2026. Anthropic Academy, Building with the Claude API,
+        Introduction to Model Context Protocol, MCP Advanced Topics. IBM Introduction to AI.</p></div>
     <div class="pcard reveal"><p class="kind">Achievements</p>
       <h4>Proof beyond the classroom</h4>
       <p>NASA Space Apps Challenge Karachi, Runners Up with team Binary Knights.</p>
