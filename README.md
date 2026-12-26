@@ -34,3 +34,10 @@ Then open http://localhost:8000 in a browser. Serving over HTTP (rather than ope
 - GitHub: https://github.com/maryamsohail32
 - LinkedIn: https://www.linkedin.com/in/maryam-sohail-ahmed
 - Email: maryamsohailahmed02@gmail.com
+
+
+## Documentation
+
+The maintenance guides live in [`docs/`](docs/README.md): start with the
+[docs index](docs/README.md) for the content update checklist, deployment
+notes, accessibility checklist, and the chatbot adversarial test report.
