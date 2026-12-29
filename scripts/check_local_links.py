@@ -21,7 +21,7 @@ def missing_targets(html_path=ROOT / "index.html"):
         if ref.startswith(SKIP_PREFIXES):
             continue
         target = ref.split("#")[0].split("?")[0]
-        if target and not (html_path.parent / target).exists():
+        if target and not (html_path.parent / target.lstrip("/")).exists():
             missing.append(ref)
     return missing
 
