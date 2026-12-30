@@ -1,6 +1,6 @@
 # Maryam Sohail Ahmed — Portfolio
 
-Personal portfolio website for **Maryam Sohail Ahmed**, an AI engineer building production-minded systems across LLMs, computer vision, and analytics.
+Personal portfolio website for **Maryam Sohail Ahmed**, an AI engineer building production-minded systems.
 
 **Live site:** https://maryamsohailahmed.vercel.app
 
@@ -11,6 +11,8 @@ Personal portfolio website for **Maryam Sohail Ahmed**, an AI engineer building 
 | `index.html` | The complete single-page portfolio (markup, styles, and scripts). |
 | `assets/` | Images used by the page, including project screenshots, portrait photos, and the Open Graph sharing image. |
 | `docs/` | Maintenance notes for updating content and deploying the site. |
+| `scripts/` | Helper scripts for maintaining the site content. |
+| `Maryam Sohail Ahmed - CV.pdf` | Downloadable CV linked from the portfolio. |
 
 ## Run locally
 
@@ -35,9 +37,6 @@ Then open http://localhost:8000 in a browser. Serving over HTTP (rather than ope
 - LinkedIn: https://www.linkedin.com/in/maryam-sohail-ahmed
 - Email: maryamsohailahmed02@gmail.com
 
-
 ## Documentation
 
-The maintenance guides live in [`docs/`](docs/README.md): start with the
-[docs index](docs/README.md) for the content update checklist, deployment
-notes, accessibility checklist, and the chatbot adversarial test report.
+The maintenance guides live in [`docs/`](docs/README.md): start with the [docs index](docs/README.md) for the content update checklist, deployment notes, accessibility checklist, and the chatbot adversarial test report.
